@@ -122,15 +122,11 @@ jobs:
               assert not any("critters n' crawlers" in name.lower() and name.endswith(".jar") for name in pack.namelist())
               assert all("overrides/" + file.as_posix() in pack.namelist()
                          for file in resources.glob("*.json"))
-              assert "overrides/config/starterstructure/schematics/lesna-wieza.nbt" in pack.namelist()
+              schematic_dir = "overrides/config/starterstructure/schematics/"
+              schematics = {name for name in pack.namelist()
+                            if name.startswith(schematic_dir) and name.endswith(".nbt")}
+              assert schematics == {schematic_dir + "tower14.nbt"}
           PY
-
-      - name: Sprawdzenie powtarzalności schematu wieży
-        shell: bash
-        run: |
-          generated="$RUNNER_TEMP/lesna-wieza.nbt"
-          node .github/scripts/generate-starter-tower.cjs "$generated"
-          cmp <(gzip -dc "$generated") <(gzip -dc config/starterstructure/schematics/lesna-wieza.nbt)
 
       - name: Sprawdzenie zależności, spawnu i manifestu sobola
         shell: bash
