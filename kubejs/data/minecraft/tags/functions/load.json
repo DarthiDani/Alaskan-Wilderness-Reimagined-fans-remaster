@@ -1,5 +1,8 @@
 {
     "values": [
-        "cancel_terralith:cancel_setup"
+        {
+            "id": "cancel_terralith:cancel_setup",
+            "required": false
+        }
     ]
 }

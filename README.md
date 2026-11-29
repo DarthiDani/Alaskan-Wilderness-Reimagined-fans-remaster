@@ -45,7 +45,7 @@ Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata mo
 
 ## Katalog modów
 
-Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
+Katalog obejmuje **151 aktywnych plików JAR** oraz **2 wyłączone pliki** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. Katalog uwzględnia wyłączenie Flerovium.
 
 
 ### Przetrwanie, walka i żywność
@@ -195,7 +195,7 @@ Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośre
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | Pomija renderowanie encji i encji blokowych, gdy zasłania je otoczenie. | `entityculling-forge-1.10.2-mc1.20.1.jar` |
 | [Forgified Fabric API](https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api) | Dostarcza port Fabric API dla środowiska Forge używanego przez Connector. | `fabric-api-0.92.6+1.11.14+1.20.1.jar` |
 | [FerriteCore ((Neo)Forge)](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | Zmniejsza zużycie pamięci przez struktury danych gry. | `ferritecore-6.0.1-forge.jar` |
-| [Flerovium](https://www.curseforge.com/minecraft/mc-mods/flerovium) | Rozszerza Embeddium o optymalizacje renderowania przedmiotów, cząsteczek i encji. | `flerovium-forge-1.20.1-1.2.16-all.jar` |
+| [Flerovium](https://www.curseforge.com/minecraft/mc-mods/flerovium) | Optymalizuje renderowanie przedmiotów, cząsteczek i encji. Wyłączony po wykryciu konfliktu z Embeddium i nakładania się optymalizacji cząsteczek. | `flerovium-forge-1.20.1-1.2.16-all.jar.disabled` |
 | [fix GPU memory leak](https://www.curseforge.com/minecraft/mc-mods/fix-gpu-memory-leak) | Naprawia wybrane wycieki pamięci graficznej. | `gpumemleakfix-1.20.1-1.8.jar` |
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | Zawiera poprawki stabilności oraz optymalizacje startu, ładowania i pamięci. | `modernfix-forge-5.26.2+mc1.20.1.jar` |
 | [Particle Core](https://www.curseforge.com/minecraft/mc-mods/particle-core) | Optymalizuje działanie systemu cząsteczek. | `particle_core-0.3.3+1.20.1+forge.jar` |
@@ -240,6 +240,12 @@ Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośre
 | [WATERMeDIA: Multimedia API](https://www.curseforge.com/minecraft/mc-mods/watermedia) | Udostępnia API odtwarzania multimediów wykorzystywane przez WATERFrAMES i WATERViSION. | `watermedia-2.1.37.jar` |
 | [WATERMeDIA: Platform Extension (OBSOLETE)](https://www.curseforge.com/minecraft/mc-mods/watermedia-platform-extension) | Dodaje integracje platform multimedialnych dla WATERMeDIA 2.x. Strona projektu oznacza moduł jako przestarzały. | `watermedia_youtube_plugin-2.1.2.jar` |
 | [YetAnotherConfigLib](https://www.curseforge.com/minecraft/mc-mods/yacl) | Dostarcza bibliotekę tworzenia ekranów konfiguracji. | `yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar` |
+
+## Stabilność i testowanie
+
+C2ME działa przez Sinytra Connector. W [konfiguracji C2ME](config/c2me.toml) opcja `optimizeAquifer` jest wyłączona po awariach przy tworzeniu świata. Po tej zmianie lokalny log potwierdził wygenerowanie obszaru startowego, postawienie wieży i wejście gracza do świata. Flerovium jest wyłączony z powodu konfliktu modyfikacji renderera z Embeddium. Wpływ tej zmiany na FPS i czas klatki wymaga porównania w grze.
+
+[GitHub Actions dla pull requestów](.github/workflows/test-curseforge.yml) sprawdza konfigurację, buduje paczkę tym samym skryptem co wydanie i kontroluje ZIP oraz manifest. Wynik pojawia się w PR-ze. Test uruchomienia gry, pomiar FPS i import profilu w aplikacji CurseForge wymagają osobnego środowiska.
 
 ## Utrzymanie katalogu
 

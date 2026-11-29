@@ -1,0 +1,64 @@
+name: Alaskan Wilderness Reimagined — test paczki
+run-name: "AWR / PR #${{ github.event.pull_request.number }} / ${{ github.event.pull_request.title }}"
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Sprawdzenie konfiguracji i ZIP-a CurseForge
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie źródeł paczki
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Sprawdzenie ustawień generacji i tagów funkcji
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          with Path("config/c2me.toml").open("rb") as file:
+              c2me = tomllib.load(file)
+          if c2me["vanillaWorldGenOptimizations"]["optimizeAquifer"] is not False:
+              raise SystemExit("Optymalizacja Aquifer w C2ME musi być wyłączona w tej konfiguracji Forge.")
+
+          root = Path("kubejs/data/minecraft/tags")
+          expected = {"id": "cancel_terralith:cancel_setup", "required": False}
+          for folder in ("function", "functions"):
+              path = root / folder / "load.json"
+              values = json.loads(path.read_text(encoding="utf-8"))["values"]
+              if expected not in values:
+                  raise SystemExit(f"Brak opcjonalnego wpisu funkcji w {path}")
+          PY
+
+      - name: Budowa i kontrola integralności ZIP-a
+        run: python3 .github/scripts/build-curseforge.py
+
+      - name: Kontrola manifestu i zawartości ZIP-a
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from zipfile import ZipFile
+
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as archive:
+              manifest = json.loads(archive.read("manifest.json"))
+              if manifest["minecraft"]["version"] != "1.20.1":
+                  raise SystemExit("Manifest wskazuje inną wersję Minecrafta niż 1.20.1.")
+              if not manifest["files"]:
+                  raise SystemExit("Manifest nie zawiera odwołań do projektów CurseForge.")
+              if "overrides/config/c2me.toml" not in archive.namelist():
+                  raise SystemExit("W ZIP-ie brakuje konfiguracji C2ME.")
+              if any(".connector/" in path or path.endswith(".disabled") for path in archive.namelist()):
+                  raise SystemExit("ZIP zawiera pamięć podręczną Connectora lub wyłączony plik.")
+          PY
