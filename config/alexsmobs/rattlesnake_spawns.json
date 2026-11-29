@@ -1,0 +1,5 @@
+{
+  "type": "BIOME_TAG",
+  "negate": false,
+  "value": "forge:is_cave"
+}

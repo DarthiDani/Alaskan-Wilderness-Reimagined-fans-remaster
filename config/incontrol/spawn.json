@@ -1,0 +1,12 @@
+[
+  {
+    "mob": "minecraft:spider",
+    "seesky": true,
+    "result": "deny"
+  },
+  {
+    "mob": "minecraft:spider",
+    "minheight": 40,
+    "result": "deny"
+  }
+]

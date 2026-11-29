@@ -1,0 +1,650 @@
+{
+  "legendarysurvivaloverhaul:melon_juice": [
+    {
+      "hydration": 8,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:purified_water_bottle": [
+    {
+      "hydration": 6,
+      "saturation": 1.5,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:water_plant_bag": [
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersdelight:chicken_soup": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:beetroot_juice": [
+    {
+      "hydration": 9,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersdelight:vegetable_soup": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersdelight:melon_juice": [
+    {
+      "hydration": 8,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:melon_slice": [
+    {
+      "hydration": 2,
+      "saturation": 1.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:golden_apple_juice": [
+    {
+      "hydration": 20,
+      "saturation": 20.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:cactus_juice": [
+    {
+      "hydration": 9,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:golden_carrot_juice": [
+    {
+      "hydration": 12,
+      "saturation": 12.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersdelight:hot_cocoa": [
+    {
+      "hydration": 4,
+      "saturation": 1.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:rotten_flesh": [
+    {
+      "hydration": -2,
+      "saturation": -1.0,
+      "effects": [
+        {
+          "chance": 1.0,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 600,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:carrot_juice": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:potion": [
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "chance": 0.75,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 300,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {
+        "Potion": "minecraft:water"
+      }
+    },
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "chance": 0.75,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 300,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {
+        "Potion": "minecraft:mundane"
+      }
+    },
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "chance": 0.75,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 300,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {
+        "Potion": "minecraft:thick"
+      }
+    },
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "chance": 0.75,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 300,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {
+        "Potion": "minecraft:awkward"
+      }
+    },
+    {
+      "hydration": 0,
+      "saturation": 0.0,
+      "effects": [],
+      "nbt": {
+        "Potion": "minecraft:empty"
+      }
+    },
+    {
+      "hydration": 6,
+      "saturation": 1.5,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:apple": [
+    {
+      "hydration": 2,
+      "saturation": 0.5,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:chorus_fruit_juice": [
+    {
+      "hydration": 12,
+      "saturation": 8.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:apple_juice": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:rabbit_stew": [
+    {
+      "hydration": 6,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:beetroot_soup": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "minecraft:suspicious_stew": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:large_canteen": [
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "chance": 0.75,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 300,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {
+        "legendarysurvivaloverhaul:HydrationPurity": "normal"
+      }
+    },
+    {
+      "hydration": 6,
+      "saturation": 1.5,
+      "effects": [],
+      "nbt": {
+        "legendarysurvivaloverhaul:HydrationPurity": "purified"
+      }
+    }
+  ],
+  "legendarysurvivaloverhaul:canteen": [
+    {
+      "hydration": 3,
+      "saturation": 0.0,
+      "effects": [
+        {
+          "chance": 0.75,
+          "effect": "legendarysurvivaloverhaul:thirst",
+          "duration": 300,
+          "amplifier": 0
+        }
+      ],
+      "nbt": {
+        "legendarysurvivaloverhaul:HydrationPurity": "normal"
+      }
+    },
+    {
+      "hydration": 6,
+      "saturation": 1.5,
+      "effects": [],
+      "nbt": {
+        "legendarysurvivaloverhaul:HydrationPurity": "purified"
+      }
+    }
+  ],
+  "minecraft:mushroom_stew": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:pumpkin_juice": [
+    {
+      "hydration": 7,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersdelight:pumpkin_soup": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "legendarysurvivaloverhaul:glistering_melon_juice": [
+    {
+      "hydration": 16,
+      "saturation": 16.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+"farmersrespite:green_tea": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:yellow_tea": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:black_tea": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:rose_hip_tea": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_green_tea": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_yellow_tea": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_black_tea": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_rose_hip_tea": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_green_tea": [
+    {
+      "hydration": 9,
+      "saturation": 5.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_yellow_tea": [
+    {
+      "hydration": 9,
+      "saturation": 5.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_black_tea": [
+    {
+      "hydration": 9,
+      "saturation": 5.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_rose_hip_tea": [
+    {
+      "hydration": 9,
+      "saturation": 5.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:dandelion_tea": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_dandelion_tea": [
+    {
+      "hydration": 8,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_dandelion_tea": [
+    {
+      "hydration": 11,
+      "saturation": 7.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:gamblers_tea": [
+    {
+      "hydration": 6,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_gamblers_tea": [
+    {
+      "hydration": 8,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_gamblers_tea": [
+    {
+      "hydration": 11,
+      "saturation": 7.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:coffee": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_coffee": [
+    {
+      "hydration": 5,
+      "saturation": 3.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_coffee": [
+    {
+      "hydration": 6,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_melon_juice": [
+    {
+      "hydration": 12,
+      "saturation": 8.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersdelight:apple_cider": [
+    {
+      "hydration": 5,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:long_apple_cider": [
+    {
+      "hydration": 8,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "farmersrespite:strong_apple_cider": [
+    {
+      "hydration": 12,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:beer": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:vodka": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:rice_wine": [
+    {
+      "hydration": 4,
+      "saturation": 2.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:mead": [
+    {
+      "hydration": 6,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:egg_grog": [
+    {
+      "hydration": 6,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:glittering_grenadine": [
+    {
+      "hydration": 6,
+      "saturation": 4.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:pale_jane": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:saccharine_rum": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:salty_folly": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:bloody_mary": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:red_rum": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:strongfoot_ale": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:steel_toe_stout": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:dread_mog": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ],
+  "brewinandchewin:kombucha": [
+    {
+      "hydration": 9,
+      "saturation": 6.0,
+      "effects": [],
+      "nbt": {}
+    }
+  ]
+}
+
+
+

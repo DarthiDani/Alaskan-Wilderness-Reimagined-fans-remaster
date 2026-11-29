@@ -1,0 +1,15 @@
+type = custom_gui_screens
+
+overridden_screens {
+  title_screen = main_gui_by_annoy
+}
+
+custom_gui {
+  identifier = main_gui_by_annoy
+  title = 
+  allow_esc = false
+  transparent_world_background = true
+  transparent_world_background_overlay = true
+  pause_game = true
+}
+

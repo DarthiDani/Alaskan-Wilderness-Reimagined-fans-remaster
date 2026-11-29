@@ -1,0 +1,29 @@
+{
+  "messages": {
+    "deathMessages": [
+      "a bear ate your last sandwich",
+      "never saw that cliff coming",
+      "north wasn\u0027t where you thought it was",
+      "oops, forgot the compass",
+      "you should\u0027ve stayed home",
+      "bears just wanted a hug",
+      "should\u0027ve packed more socks",
+      "the wilderness wins again",
+      "forgot the survival guide at home",
+      "didn\u0027t even make it to spring",
+      "moose was not amused",
+      "should\u0027ve built a bigger fire",
+      "wolves weren\u0027t impressed",
+      "hypothermia speedrun champion",
+      "fish weren\u0027t biting today... or ever",
+      "the snow speaks Finnish",
+      "forgot to check the weather forecast",
+      "bear spray was just deodorant",
+      "salmon slapped back",
+      "forgot how to make fire",
+      "death by pinecone",
+      "died of vitamin D deficiency"
+    ],
+    "enabled": true
+  }
+}
