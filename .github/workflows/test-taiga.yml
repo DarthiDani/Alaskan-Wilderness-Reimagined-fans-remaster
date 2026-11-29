@@ -1,0 +1,72 @@
+name: Alaskan Wilderness Reimagined — test tajgi
+run-name: "AWR / PR #${{ github.event.pull_request.number }} / konfiguracja tajgi"
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'config/legendarysurvivaloverhaul/**'
+      - 'config/spoiled-common.toml'
+      - 'config/sereneseasons/fertility.toml'
+      - 'config/alexsmobs/*_spawns.json'
+      - 'config/incontrol/spawn.json'
+      - '.github/workflows/test-taiga.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Sprawdzenie zimy, żywności i reguł fauny
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie źródeł
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Walidacja konfiguracji tajgi
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          config = Path("config")
+
+          def toml(path):
+              with (config / path).open("rb") as file:
+                  return tomllib.load(file)
+
+          def read_json(path):
+              return json.loads((config / path).read_text(encoding="utf-8"))
+
+          climate = toml("legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml")["temperature"]
+          winter = climate["integration"]["seasons"]["temperate"]["winter"]
+          assert climate["wetness"]["Wetness Enabled"]
+          assert climate["wetness"]["Wetness Modifier"] < 0
+          assert winter["Mid Winter Modifier"] < winter["Early Winter Modifier"] < 0
+
+          food = toml("spoiled-common.toml")
+          storage = dict(entry.split(",", 1) for entry in food["General"]["containerModifier"])
+          assert 0 < float(storage["minecraft:barrel"]) < float(storage["minecraft:chest"])
+          assert food["Compatibility"]["saltCompat"]
+          assert toml("sereneseasons/fertility.toml")["general"]["seasonal_crops"]
+
+          for animal in ("grizzly_bear", "moose"):
+              groups = read_json(f"alexsmobs/{animal}_spawns.json")["biomes"]
+              assert groups
+              assert all(
+                  condition["type"] == "REGISTRY_NAME"
+                  and condition["value"].startswith(("minecraft:", "terralith:"))
+                  and not condition["negate"]
+                  for group in groups
+                  for condition in group
+              )
+
+          spawn = read_json("incontrol/spawn.json")
+          filter_rule = next(rule for rule in spawn if rule.get("dimension") == "minecraft:overworld")
+          assert filter_rule["result"] == "deny"
+          assert {"minecraft:zombie", "minecraft:skeleton", "minecraft:creeper"} <= set(filter_rule["mob"])
+          assert {"minecraft:wolf", "alexsmobs:grizzly_bear", "alexsmobs:moose"}.isdisjoint(filter_rule["mob"])
+          PY

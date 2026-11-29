@@ -99,7 +99,7 @@
 		# How much being wet influences the player's temperature.
 		# It means that for a value of -10, the body temperature of the player is reduced by 10.
 		#Range: -1000.0 ~ 1000.0
-		"Wetness Modifier" = -10.0
+		"Wetness Modifier" = -12.0
 		# How frequently the wetness is modified.
 		# By default, every 10 ticks, the wetness will either increase or decrease, based on the conditions.
 		#Range: 1 ~ 100000
@@ -109,7 +109,7 @@
 		"Wetness Decrease" = -2
 		# How much the wetness increase when under rain.
 		#Range: 0 ~ 1000
-		"Wetness Under Rain Increase" = 8
+		"Wetness Under Rain Increase" = 10
 		# How much the wetness increase when the player is in a fluid, scale by the amount of fluid in the block.
 		# The defined value is for a full block of fluid, and goes up to 2 times this value when fully immerge.
 		#Range: 0 ~ 1000
@@ -294,15 +294,15 @@
 					#Range: -1000.0 ~ 1000.0
 					"Mid Autumn Modifier" = -1.0
 					#Range: -1000.0 ~ 1000.0
-					"Late Autumn Modifier" = -8.0
+					"Late Autumn Modifier" = -10.0
 
 				[temperature.integration.seasons.temperate.winter]
 					#Range: -1000.0 ~ 1000.0
-					"Early Winter Modifier" = -20.0
+					"Early Winter Modifier" = -24.0
 					#Range: -1000.0 ~ 1000.0
 					"Mid Winter Modifier" = -50.0
 					#Range: -1000.0 ~ 1000.0
-					"Late Winter Modifier" = -20.0
+					"Late Winter Modifier" = -24.0
 
 			# Temperature modifiers per season in tropical biomes.
 			[temperature.integration.seasons.tropical]

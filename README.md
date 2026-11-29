@@ -43,6 +43,13 @@ Workflow [Build CurseForge modpack](.github/workflows/build-curseforge.yml) budu
 
 Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata może mieć własne ustawienia w `serverconfig/`.
 
+## Survival w tajdze
+
+- **Zimno i deszcz.** Namoknięcie silniej obniża temperaturę, deszcz szybciej moczy ubranie, a chłód narasta wcześniej jesienią i dłużej utrzymuje się na obrzeżach zimy. Ustawienia Legendary Survival Overhaul są dostępne w [konfiguracji temperatury](config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml).
+- **Zapasy.** Zwykłe jedzenie psuje się szybciej. Beczka spowalnia psucie do 65% zwykłego tempa, a integracja solenia pozostaje aktywna. Uprawy wciąż zależą od sezonu. [Ustawienia Spoiled](config/spoiled-common.toml) · [Płodność upraw](config/sereneseasons/fertility.toml)
+- **Fauna.** Dawne ustawienia niedźwiedzia grizzly i łosia Alex’s Mobs zastępują listy siedlisk tajgi, lasów i mokradeł. Wilk z podstawowej gry pozostaje dostępny. Reguły In Control ograniczają w Overworldzie pojawianie się wybranych fantastycznych i egzotycznych mobów oraz duplikatów niedźwiedzia i łosia z Naturalist. [Reguły spawnu](config/incontrol/spawn.json)
+- **Dalsze próby.** Rosomak wymaga zgodnego moda i testu jego zależności. Zawartość skrzyń wieży i nowe zachowania zwierząt wymagają osobnego testu w grze.
+
 ## Katalog modów
 
 Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
