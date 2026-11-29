@@ -34,7 +34,7 @@ Workflow [Build CurseForge modpack](.github/workflows/build-curseforge.yml) budu
 | Obszar | Ustawienia i pliki |
 | --- | --- |
 | Teren | Terralith, William Wythers’ Overhauled Overworld i Geophilic Reforged uczestniczą w generacji. [Biome Replacer](config/biome_replacer.properties) mapuje część biomów na lasy, tajgę i wybrane biomy Terralith. Przykładowo pustynię zastępuje tajgą. |
-| Start świata | [Biome Spawn Point](config/biomespawnpoint/spawnbiomes.txt) wskazuje `minecraft:forest`. [Starter Structure](config/starterstructure.json5) ma włączone generowanie i wymuszenie precyzyjnego spawnu. Paczka zawiera [schemat tower14.nbt](config/starterstructure/schematics/tower14.nbt). Alaskan Lookout Tower dodaje również odrębne wieże generowane podczas eksploracji. |
+| Start świata | [Biome Spawn Point](config/biomespawnpoint/spawnbiomes.txt) wskazuje `minecraft:forest`. [Starter Structure](config/starterstructure.json5) ma włączone generowanie i wymuszenie precyzyjnego spawnu. Paczka zawiera [autorski schemat leśnej wieży](config/starterstructure/schematics/lesna-wieza.nbt). Alaskan Lookout Tower dodaje również odrębne wieże generowane podczas eksploracji. |
 | Zdrowie i klimat | [Legendary Survival Overhaul](config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml) ma włączone pragnienie, temperaturę, przebudowę zdrowia i obrażenia części ciała. Naturalna regeneracja zdrowia z pełnego głodu jest wyłączona. [Serene Seasons](config/sereneseasons/) zarządza sezonami i płodnością upraw. |
 | Żywność | Farmer’s Delight, Brewin’ And Chewin’, Farmer’s Respite i Simple Farming dostarczają składniki i receptury. Cook your food, Spoiled oraz Nutritional Balance wpływają odpowiednio na obróbkę, trwałość i różnorodność diety. Receptury można sprawdzać w JEI. |
 | Pająki | [Bad Mobs](config/badmobs-common.toml) blokuje naturalny spawn i spawnery dla `minecraft:cave_spider`, pozostawiając dozwolone jajka. Zwykły `minecraft:spider` ma wyłączone spawnery w Bad Mobs, a [In Control!](config/incontrol/spawn.json) odrzuca jego spawn z widokiem nieba lub od Y=40. [Nyf’s Spiders](config/nyfsspiders.toml) wpływa na poruszanie się. Random Mob Sizes może skalować istniejące typy stworzeń. |
@@ -48,7 +48,11 @@ Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata mo
 - **Zimno i deszcz.** Namoknięcie silniej obniża temperaturę, deszcz szybciej moczy ubranie, a chłód narasta wcześniej jesienią i dłużej utrzymuje się na obrzeżach zimy. Ustawienia Legendary Survival Overhaul są dostępne w [konfiguracji temperatury](config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml).
 - **Zapasy.** Zwykłe jedzenie psuje się szybciej. Beczka spowalnia psucie do 65% zwykłego tempa, a integracja solenia pozostaje aktywna. Uprawy wciąż zależą od sezonu. [Ustawienia Spoiled](config/spoiled-common.toml) · [Płodność upraw](config/sereneseasons/fertility.toml)
 - **Fauna.** Dawne ustawienia niedźwiedzia grizzly i łosia Alex’s Mobs zastępują listy siedlisk tajgi, lasów i mokradeł. Wilk z podstawowej gry pozostaje dostępny. Reguły In Control ograniczają w Overworldzie pojawianie się wybranych fantastycznych i egzotycznych mobów oraz duplikatów niedźwiedzia i łosia z Naturalist. [Reguły spawnu](config/incontrol/spawn.json)
-- **Dalsze próby.** Rosomak wymaga zgodnego moda i testu jego zależności. Zawartość skrzyń wieży i nowe zachowania zwierząt wymagają osobnego testu w grze.
+- **Dalsze próby.** Rosomak, renifer i wilk leśny pochodzą z Critters n’ Crawlers. Reguły biomów ograniczają rosomaka do pojedynczych, rzadkich spotkań i utrzymują stada reniferów oraz watahy wilków w grupach od dwóch do czterech. Pozostałe domyślne modyfikatory spawnu tego moda są wyłączone.
+
+**Wieża jako schronienie.** Nowy świat generuje oryginalną, dwupoziomową leśną wieżę. Beczka na piętrze zawiera trzy chleby, cztery sztuki węgla drzewnego i cztery patyki. Ustawienia istniejących zapisów pozostają w ich własnych plikach.
+
+**Zachowanie zwierząt.** Paczka korzysta z AI odpowiednich modów. Dodatkowa obrona padliny i własna sekwencja ostrzegawcza niedźwiedzia wymagają osobnej implementacji. Soból wymaga źródła zgodnego z Forge 1.20.1. Gęstość zwierząt, wejście do wieży i wydajność sprawdzamy w grze.
 
 ### Zgodność przy tworzeniu świata
 
@@ -56,7 +60,7 @@ W tej konfiguracji C2ME opcja `optimizeAquifer` jest wyłączona po awariach pod
 
 ## Katalog modów
 
-Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
+Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **1 mod pobierany przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
 
 
 ### Przetrwanie, walka i żywność
@@ -107,6 +111,7 @@ Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośre
 | [\[Let's Do\] WilderNature](https://www.curseforge.com/minecraft/mc-mods/lets-do-wildernature) | Dodaje dzikie zwierzęta i elementy związane z polowaniem. | `letsdo-wildernature-forge-1.0.5.jar` |
 | [VerdantVibes](https://www.curseforge.com/minecraft/mc-mods/verdantvibes) | Dodaje rośliny ozdobne do znalezienia w świecie i posadzenia w doniczkach. | `verdantvibes-1.0.3-1.20.1.jar` |
 | [Alex's Mobs](https://www.curseforge.com/minecraft/mc-mods/alexs-mobs) | Dodaje rozbudowany zestaw zwierząt i innych stworzeń o własnych zachowaniach. | `alexsmobs-1.22.9.jar` |
+| [Critters n’ Crawlers](https://www.curseforge.com/minecraft/mc-mods/critters-n-crawlers/files/7236871) | Dostarcza rosomaka, renifera i wilka leśnego. GeckoLib jest już częścią paczki. | `Critters n' Crawlers-2.2.5-mc1.20.1.jar` (manifest CurseForge) |
 | [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist) | Dodaje dzikie zwierzęta i ich zachowania w naturalnych siedliskach. | `naturalist-5.0pre2+forge-1.20.1.jar` |
 | [Ambient Life](https://www.curseforge.com/minecraft/mc-mods/ambient-life) | Dodaje drobne stworzenia tła, takie jak karaluchy, ćmy i muchy. | `ambient_life-1.0.0-forge-1.20.1.jar` |
 
@@ -206,7 +211,7 @@ Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośre
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | Pomija renderowanie encji i encji blokowych, gdy zasłania je otoczenie. | `entityculling-forge-1.10.2-mc1.20.1.jar` |
 | [Forgified Fabric API](https://www.curseforge.com/minecraft/mc-mods/forgified-fabric-api) | Dostarcza port Fabric API dla środowiska Forge używanego przez Connector. | `fabric-api-0.92.6+1.11.14+1.20.1.jar` |
 | [FerriteCore ((Neo)Forge)](https://www.curseforge.com/minecraft/mc-mods/ferritecore) | Zmniejsza zużycie pamięci przez struktury danych gry. | `ferritecore-6.0.1-forge.jar` |
-| [Flerovium](https://www.curseforge.com/minecraft/mc-mods/flerovium) | Rozszerza Embeddium o optymalizacje renderowania przedmiotów, cząsteczek i encji. | `flerovium-forge-1.20.1-1.2.16-all.jar` |
+| [Flerovium](https://www.curseforge.com/minecraft/mc-mods/flerovium) | Optymalizuje renderowanie przedmiotów, cząsteczek i encji. Wyłączony po wykryciu konfliktu z Embeddium. | `flerovium-forge-1.20.1-1.2.16-all.jar.disabled` |
 | [fix GPU memory leak](https://www.curseforge.com/minecraft/mc-mods/fix-gpu-memory-leak) | Naprawia wybrane wycieki pamięci graficznej. | `gpumemleakfix-1.20.1-1.8.jar` |
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | Zawiera poprawki stabilności oraz optymalizacje startu, ładowania i pamięci. | `modernfix-forge-5.26.2+mc1.20.1.jar` |
 | [Particle Core](https://www.curseforge.com/minecraft/mc-mods/particle-core) | Optymalizuje działanie systemu cząsteczek. | `particle_core-0.3.3+1.20.1+forge.jar` |
