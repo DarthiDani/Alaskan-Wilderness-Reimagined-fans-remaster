@@ -52,7 +52,7 @@ Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata mo
 
 **Wieża jako schronienie.** Nowy świat generuje oryginalną, dwupoziomową leśną wieżę. Beczka na piętrze zawiera trzy chleby, cztery sztuki węgla drzewnego i cztery patyki. Ustawienia istniejących zapisów pozostają w ich własnych plikach.
 
-**Zachowanie zwierząt.** Paczka korzysta z AI odpowiednich modów. Dodatkowa obrona padliny i własna sekwencja ostrzegawcza niedźwiedzia wymagają osobnej implementacji. Soból wymaga źródła zgodnego z Forge 1.20.1. Gęstość zwierząt, wejście do wieży i wydajność sprawdzamy w grze.
+**Zachowanie zwierząt.** Paczka korzysta z AI odpowiednich modów. Dodatkowa obrona padliny i własna sekwencja ostrzegawcza niedźwiedzia wymagają osobnej implementacji. Soból syberyjski pochodzi z Toby’s Mobs i pojawia się pojedynczo w śnieżnej tajdze i starej tajdze świerkowej. Pozostałe modyfikatory biomów tego moda są wyłączone. Gęstość zwierząt, wejście do wieży i wydajność sprawdzamy w grze.
 
 ### Zgodność przy tworzeniu świata
 
@@ -60,7 +60,7 @@ W tej konfiguracji C2ME opcja `optimizeAquifer` jest wyłączona po awariach pod
 
 ## Katalog modów
 
-Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **1 mod pobierany przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
+Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **2 mody pobierane przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
 
 
 ### Przetrwanie, walka i żywność
@@ -112,6 +112,7 @@ Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **1
 | [VerdantVibes](https://www.curseforge.com/minecraft/mc-mods/verdantvibes) | Dodaje rośliny ozdobne do znalezienia w świecie i posadzenia w doniczkach. | `verdantvibes-1.0.3-1.20.1.jar` |
 | [Alex's Mobs](https://www.curseforge.com/minecraft/mc-mods/alexs-mobs) | Dodaje rozbudowany zestaw zwierząt i innych stworzeń o własnych zachowaniach. | `alexsmobs-1.22.9.jar` |
 | [Critters n’ Crawlers](https://www.curseforge.com/minecraft/mc-mods/critters-n-crawlers/files/7236871) | Dostarcza rosomaka, renifera i wilka leśnego. GeckoLib jest już częścią paczki. | `Critters n' Crawlers-2.2.5-mc1.20.1.jar` (manifest CurseForge) |
+| [Toby’s Mobs](https://www.curseforge.com/minecraft/mc-mods/tobys-mobs/files/7657382) | Dostarcza sobola syberyjskiego. Paczka ogranicza jego spawn do dwóch biomów tajgi. | `tobys_mobs-1.0.0-forge-1.20.1.jar new foods.jar` (manifest CurseForge) |
 | [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist) | Dodaje dzikie zwierzęta i ich zachowania w naturalnych siedliskach. | `naturalist-5.0pre2+forge-1.20.1.jar` |
 | [Ambient Life](https://www.curseforge.com/minecraft/mc-mods/ambient-life) | Dodaje drobne stworzenia tła, takie jak karaluchy, ćmy i muchy. | `ambient_life-1.0.0-forge-1.20.1.jar` |
 

@@ -130,4 +130,43 @@ jobs:
         run: |
           generated="$RUNNER_TEMP/lesna-wieza.nbt"
           node .github/scripts/generate-starter-tower.cjs "$generated"
-          cmp "$generated" config/starterstructure/schematics/lesna-wieza.nbt
+          cmp <(gzip -dc "$generated") <(gzip -dc config/starterstructure/schematics/lesna-wieza.nbt)
+
+      - name: Sprawdzenie zależności, spawnu i manifestu sobola
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/tobys-mobs.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/7657/382/tobys_mobs-1.0.0-forge-1.20.1.jar%20new%20foods.jar' \
+            --output "$mod"
+          echo "769e872e64768537751e21d93d604ae127507363bb453cfca3803cde871855d0  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          prefix = "data/tobys_mobs/forge/biome_modifier/"
+          resources = Path("kubejs") / prefix
+          with ZipFile(sys.argv[1]) as jar:
+              info = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert info["mods"][0]["modId"] == "tobys_mobs"
+              assert all(dep["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dep in info["dependencies"]["tobys_mobs"] if dep["mandatory"])
+              upstream = {Path(path).name for path in jar.namelist()
+                          if path.startswith(prefix) and path.endswith(".json")}
+          overrides = {path.name: json.loads(path.read_text()) for path in resources.glob("*.json")}
+          assert overrides.keys() == upstream
+          active = [entry for entry in overrides.values() if entry["type"] != "forge:none"]
+          assert active == [{
+              "type": "forge:add_spawns",
+              "biomes": ["minecraft:snowy_taiga", "minecraft:old_growth_spruce_taiga"],
+              "spawners": {"type": "tobys_mobs:russian_sable", "weight": 3, "minCount": 1, "maxCount": 1}
+          }]
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as pack:
+              manifest = json.loads(pack.read("manifest.json"))
+              assert {"projectID": 1429474, "fileID": 7657382, "required": True} in manifest["files"]
+              assert all("overrides/" + path.as_posix() in pack.namelist() for path in resources.glob("*.json"))
+              assert not any("tobys_mobs" in path.lower() and path.endswith(".jar") for path in pack.namelist())
+          PY
