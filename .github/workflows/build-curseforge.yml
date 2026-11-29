@@ -1,4 +1,5 @@
-name: Build CurseForge modpack
+name: Alaskan Wilderness Reimagined — wydania CurseForge
+run-name: "AWR / ${{ github.ref_name }} / ${{ github.event_name == 'workflow_dispatch' && 'ręczna kompilacja' || github.event.head_commit.message }}"
 
 on:
   push:
@@ -14,15 +15,16 @@ concurrency:
 
 jobs:
   build:
+    name: Budowa i publikacja paczki
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Pobranie źródeł paczki
         uses: actions/checkout@v4
         with:
           lfs: true
           persist-credentials: false
 
-      - name: Build CurseForge ZIP
+      - name: Budowa i sprawdzenie ZIP-a CurseForge
         shell: bash
         run: |
           python3 - <<'PY'
@@ -91,12 +93,13 @@ jobs:
               raise SystemExit("No mods matched CurseForge metadata. Refresh the profile metadata before publishing.")
 
           sha = os.environ["GITHUB_SHA"][:12]
+          build = os.environ["GITHUB_RUN_NUMBER"]
           manifest = {
               "minecraft": {"version": mc, "modLoaders": [{"id": "forge-" + forge, "primary": True}]},
               "manifestType": "minecraftModpack",
               "manifestVersion": 1,
               "name": "Alaskan Wilderness Reimagined - fans remaster",
-              "version": "git-" + sha,
+              "version": f"build-{build}-{sha}",
               "author": "DarthiDani",
               "files": [refs[k] for k in sorted(refs)],
               "overrides": "overrides"
@@ -117,16 +120,19 @@ jobs:
           print(f"Built {output}: Minecraft {mc}, Forge {forge}, {len(refs)} CurseForge references")
           PY
 
-      - name: Publish ZIP to GitHub Releases
+      - name: Publikacja wydania na GitHubie
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           tag="modpack-${GITHUB_SHA:0:12}"
           asset="dist/Alaskan-Wilderness-Reimagined.zip"
+          title="Alaskan Wilderness Reimagined — kompilacja ${GITHUB_RUN_NUMBER} (${GITHUB_SHA:0:12})"
+          subject="$(git log -1 --format=%s "$GITHUB_SHA")"
+          printf -v notes '## Zmiana w tej kompilacji\n\n%s\n\nCommit `%s`\n\n## Instalacja\n\nZaimportuj `Alaskan-Wilderness-Reimagined.zip` z sekcji Assets jako profil CurseForge.\n' "$subject" "$GITHUB_SHA"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$asset" --clobber
-            gh release edit "$tag" --latest
+            gh release edit "$tag" --title "$title" --notes "$notes" --latest
           else
-            gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "Automatic modpack build ${GITHUB_SHA:0:12}" --notes "CurseForge import ZIP built from commit $GITHUB_SHA. Download the named ZIP asset, not Source code (zip)." --latest
+            gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "$title" --notes "$notes" --latest
           fi
