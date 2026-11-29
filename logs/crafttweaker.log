@@ -1,0 +1,16 @@
+[16:14:20.970][INFO][CraftTweaker-EarlyInit]: CraftTweaker is running on a Minecraft 1.20.1 production client modded with platform Forge
+[16:14:21.051][INFO][CraftTweaker-EarlyInit]: Successfully injected RecipeFS file system
+[16:14:21.239][INFO][CraftTweaker-Plugins]: Successfully identified and loaded plugin crafttweaker:builtin
+[16:14:21.242][INFO][CraftTweaker-Plugins]: Successfully identified and loaded plugin crafttweaker:builtin_forge
+[16:14:21.247][INFO][CraftTweaker-Plugins]: Successfully identified and loaded plugin farmersdelight:crafttweaker_plugin
+[16:14:21.250][INFO][CraftTweaker-Plugins]: Successfully identified and loaded plugin refurbished_furniture:plugin
+[16:14:24.559][INFO][CraftTweaker]: The following mods have explicit CraftTweaker support through the default plugin:
+[16:14:24.560][INFO][CraftTweaker]: - 'angrymobs' at version '4.1.0'
+[16:14:24.560][INFO][CraftTweaker]: - 'crafttweaker' at version '14.0.57'
+[16:14:24.560][INFO][CraftTweaker]: - 'farmersdelight' at version '1.20.1-1.2.9'
+[16:14:24.560][INFO][CraftTweaker]: - 'refurbished_furniture' at version '1.0.20'
+[16:14:24.560][INFO][CraftTweaker]: - 'spoiled' at version '2.1.3'
+[16:14:40.157][INFO][CraftTweaker-ZenCode]: Started loading scripts for loader 'initialize'
+[16:14:41.245][INFO][CraftTweaker-ZenCode]: Compiling and executing scripts
+[16:14:41.337][INFO][CraftTweaker-ZenCode]: Successfully initialized modules [crafttweaker, expansions]
+[16:14:41.650][INFO][CraftTweaker-ZenCode]: Execution for loader 'initialize' completed successfully

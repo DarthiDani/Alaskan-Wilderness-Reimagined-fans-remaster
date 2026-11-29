@@ -1,0 +1,8 @@
+[16:14:25] [INIT] KubeJS 2001.6.5-build.16; MC 2001 forge
+[16:14:25] [INIT] Loaded plugins:
+[16:14:25] [INIT] - dev.latvian.mods.kubejs.forge.BuiltinKubeJSForgePlugin
+[16:14:25] [INIT] - dev.latvian.mods.kubejs.forge.BuiltinKubeJSForgeClientPlugin
+[16:14:25] [INIT] - io.github.mortuusars.exposure.integration.kubejs.ExposureJSPlugin
+[16:14:25] [INIT] - com.sunekaer.sdrp.integration.kubejs.SDRPKubeJSIntegration
+[16:14:25] [INFO] Loaded 0/0 KubeJS client scripts in 0.029 s with 0 errors and 0 warnings
+[16:14:38] [INFO] Client resource reload complete!
