@@ -170,3 +170,60 @@ jobs:
               assert all("overrides/" + path.as_posix() in pack.namelist() for path in resources.glob("*.json"))
               assert not any("tobys_mobs" in path.lower() and path.endswith(".jar") for path in pack.namelist())
           PY
+
+      - name: Test reakcji rosomaka i niedźwiedzia
+        shell: bash
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict')
+          const { readFileSync } = require('node:fs')
+          const { runInNewContext } = require('node:vm')
+          const handlers = {}
+          runInNewContext(readFileSync('kubejs/startup_scripts/taiga_wildlife.js', 'utf8'), {
+            ForgeEvents: { onEvent: (name, callback) => { handlers[name.split('.').at(-1)] = callback } }
+          })
+          let time = 1000
+          let warnings = 0
+          const level = { getGameTime: () => time }
+          const player = { x: 3, y: 64, z: 0, isPlayer: () => true,
+            getUUID: () => ({ equals: () => true, toString: () => 'player' }),
+            tell: () => { warnings++ } }
+          function animal(type) {
+            const values = new Map()
+            const get = key => values.get(key) ?? 0
+            const put = (key, value) => values.set(key, value)
+            const data = { getLong: get, putLong: put, getDouble: get, putDouble: put,
+              getString: key => values.get(key) ?? '', putString: put, remove: key => values.delete(key) }
+            return { type, x: 0, y: 64, z: 0, level, getPersistentData: () => data,
+              getLastHurtByMob() { return this.attacker } }
+          }
+          function canTarget(entity) {
+            let canceled = false
+            handlers.LivingChangeTargetEvent({ getEntity: () => entity, getNewTarget: () => player,
+              setCanceled: value => { canceled = value } })
+            return !canceled
+          }
+          const wolverine = animal('cnc:wolverine')
+          const bear = animal('alexsmobs:grizzly_bear')
+          assert(!canTarget(wolverine))
+          handlers.LivingDeathEvent({ getSource: () => ({ getEntity: () => wolverine }),
+            getEntity: () => ({ x: 0, y: 64, z: 0, isPlayer: () => false }) })
+          assert(canTarget(wolverine))
+          player.x = 6
+          assert(!canTarget(wolverine))
+          player.x = 3
+          time += 601
+          assert(!canTarget(wolverine))
+          wolverine.attacker = player
+          assert(canTarget(wolverine))
+          assert(!canTarget(bear))
+          assert(!canTarget(bear))
+          assert.equal(warnings, 1)
+          time += 40
+          assert(canTarget(bear))
+          player.x = 10
+          assert(!canTarget(bear))
+          player.x = 3
+          assert(!canTarget(bear))
+          assert.equal(warnings, 2)
+          JS

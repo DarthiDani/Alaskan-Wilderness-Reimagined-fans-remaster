@@ -52,7 +52,7 @@ Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata mo
 
 **Wieża jako schronienie.** Nowy świat generuje oryginalną, dwupoziomową leśną wieżę. Beczka na piętrze zawiera trzy chleby, cztery sztuki węgla drzewnego i cztery patyki. Ustawienia istniejących zapisów pozostają w ich własnych plikach.
 
-**Zachowanie zwierząt.** Paczka korzysta z AI odpowiednich modów. Dodatkowa obrona padliny i własna sekwencja ostrzegawcza niedźwiedzia wymagają osobnej implementacji. Soból syberyjski pochodzi z Toby’s Mobs i pojawia się pojedynczo w śnieżnej tajdze i starej tajdze świerkowej. Pozostałe modyfikatory biomów tego moda są wyłączone. Gęstość zwierząt, wejście do wieży i wydajność sprawdzamy w grze.
+**Zachowanie zwierząt.** Wilki leśne polują i reagują grupowo na zaatakowanie osobnika, a łoś korzysta z obronnego AI Alex’s Mobs. Rosomak może bronić się przed napastnikiem i przez 30 sekund bronić miejsca własnego upolowania zdobyczy. Niedźwiedź ostrzega przy bliskim spotkaniu i może zaatakować po około dwóch sekundach, jeśli gracz nadal stoi blisko. Reguły reagują na zdarzenia Forge. Soból syberyjski pochodzi z Toby’s Mobs i pojawia się pojedynczo w śnieżnej tajdze i starej tajdze świerkowej. Pozostałe modyfikatory biomów tego moda są wyłączone. Gęstość zwierząt, wejście do wieży i wydajność sprawdzamy w grze.
 
 ### Zgodność przy tworzeniu świata
 
