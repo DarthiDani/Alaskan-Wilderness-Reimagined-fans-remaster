@@ -49,6 +49,8 @@ W nowych chunkach lasu i tajgi może wygenerować się rzadka sztolnia z zejści
 
 Po opuszczeniu komory obrażenia ustają, a efekty wygasają w ciągu 3 sekund. Przepływ powietrza przywraca wykucie korka z andezytu w stropie pod kratą wywietrznika. Mechanika działa w Survival i Adventure. Wytrzymałość płuc, maski i zatrucia w innych podziemiach nie zmieniają się.
 
+Generacja sztolni wymaga konfiguracji C2ME z wyłączoną optymalizacją Aquifer w tym profilu Forge. [Konfiguracja C2ME](config/c2me.toml)
+
 Do sprawdzenia w świecie testowym użyj `/locate structure awr:stara_sztolnia`. [Reguły zagrożenia](kubejs/data/awr/functions/mine_air/)
 
 ## Katalog modów

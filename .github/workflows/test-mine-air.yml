@@ -5,6 +5,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'config/c2me.toml'
       - 'kubejs/data/awr/**'
       - 'kubejs/data/minecraft/tags/functions/load.json'
       - '.github/scripts/generate-old-adit.cjs'

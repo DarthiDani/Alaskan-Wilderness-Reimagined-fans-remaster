@@ -4,11 +4,15 @@ import json
 import struct
 import subprocess
 import tempfile
+import tomllib
 from pathlib import Path
 
 ROOT = Path("kubejs/data")
 DATA = ROOT / "awr"
 TEMPLATE = DATA / "structures/stara_sztolnia.nbt"
+
+with Path("config/c2me.toml").open("rb") as config:
+    assert tomllib.load(config)["vanillaWorldGenOptimizations"]["optimizeAquifer"] is False
 
 
 def read_json(path):
