@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stone",
+    "minecraft:andesite",
+    "minecraft:gravel",
+    "minecraft:dirt",
+    "minecraft:moss_block"
+  ]
+}

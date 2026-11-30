@@ -207,6 +207,16 @@ jobs:
           active = [entry for entry in overrides.values() if entry["type"] != "forge:none"]
           assert len(active) == 1
           assert active[0]["type"] == "forge:add_spawns"
+          assert active[0]["biomes"] == "#awr:european_adder_habitat"
+          habitat = Path("kubejs/data/awr/tags/worldgen/biome/european_adder_habitat.json")
+          members = read(habitat)["values"]
+          assert "minecraft:plains" in members
+          assert {"id": "terralith:shield", "required": False} in members
+          assert all(not member["required"] for member in members if isinstance(member, dict))
+          substrate = Path("kubejs/data/ophidiophobia/tags/blocks/valid_snake_spawn.json")
+          ground = read(substrate)
+          assert ground["replace"] is False
+          assert {"minecraft:stone", "minecraft:gravel"} <= set(ground["values"])
           assert active[0]["spawners"] == {
               "type": "ophidiophobia:european_adder", "weight": 25, "minCount": 1, "maxCount": 1
           }
@@ -249,6 +259,6 @@ jobs:
               manifest = json.loads(pack.read("manifest.json"))
               assert {"projectID": 1400153, "fileID": 8123379, "required": True} in manifest["files"]
               assert all("overrides/" + file.as_posix() in pack.namelist()
-                         for file in (*resource.glob("*.json"), rewards))
+                         for file in (*resource.glob("*.json"), habitat, substrate, rewards))
               assert not any("ophidiophobia" in name.lower() and name.endswith(".jar") for name in pack.namelist())
           PY
