@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "mob": [
+      "minecraft:spider",
+      "minecraft:cave_spider"
+    ],
+    "remove": "minecraft:spider_eye"
+  }
+]

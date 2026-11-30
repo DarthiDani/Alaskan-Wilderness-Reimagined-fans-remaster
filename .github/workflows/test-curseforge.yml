@@ -1,0 +1,339 @@
+name: Alaskan Wilderness Reimagined — test paczki
+run-name: "AWR / PR #${{ github.event.pull_request.number }} / ${{ github.event.pull_request.title }}"
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Sprawdzenie konfiguracji i ZIP-a CurseForge
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie źródeł paczki
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Sprawdzenie ustawień generacji i tagów funkcji
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          with Path("config/c2me.toml").open("rb") as file:
+              c2me = tomllib.load(file)
+          if c2me["vanillaWorldGenOptimizations"]["optimizeAquifer"] is not False:
+              raise SystemExit("Optymalizacja Aquifer w C2ME musi być wyłączona w tej konfiguracji Forge.")
+
+          root = Path("kubejs/data/minecraft/tags")
+          expected = {"id": "cancel_terralith:cancel_setup", "required": False}
+          for folder in ("function", "functions"):
+              path = root / folder / "load.json"
+              values = json.loads(path.read_text(encoding="utf-8"))["values"]
+              if expected not in values:
+                  raise SystemExit(f"Brak opcjonalnego wpisu funkcji w {path}")
+          PY
+
+      - name: Budowa i kontrola integralności ZIP-a
+        run: python3 .github/scripts/build-curseforge.py
+
+      - name: Kontrola manifestu i zawartości ZIP-a
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from zipfile import ZipFile
+
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as archive:
+              manifest = json.loads(archive.read("manifest.json"))
+              if manifest["minecraft"]["version"] != "1.20.1":
+                  raise SystemExit("Manifest wskazuje inną wersję Minecrafta niż 1.20.1.")
+              if not manifest["files"]:
+                  raise SystemExit("Manifest nie zawiera odwołań do projektów CurseForge.")
+              if "overrides/kubejs/startup_scripts/taiga_wildlife.js" in archive.namelist():
+                  raise SystemExit("ZIP zawiera skrypt powodujący awarię przy śmierci moba.")
+              if "overrides/config/c2me.toml" not in archive.namelist():
+                  raise SystemExit("W ZIP-ie brakuje konfiguracji C2ME.")
+              if any(".connector/" in path or path.endswith(".disabled") for path in archive.namelist()):
+                  raise SystemExit("ZIP zawiera pamięć podręczną Connectora lub wyłączony plik.")
+          PY
+
+      - name: Weryfikacja zależności i reguł spawnu Critters n’ Crawlers
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/critters-n-crawlers.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/7236/871/Critters%20n%27%20Crawlers-2.2.5-mc1.20.1.jar' \
+            --output "$mod"
+          echo "ddd1946dbbb958369d3fc6217481ca2cc53b018f3d29bec3301b4d2393707dca  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          prefix = "data/cnc/forge/biome_modifier/"
+          resources = Path("kubejs") / prefix
+          with ZipFile(sys.argv[1]) as jar:
+              upstream = {Path(path).name for path in jar.namelist()
+                          if path.startswith(prefix) and path.endswith(".json")}
+              info = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert info["mods"][0]["modId"] == "cnc"
+              assert info["mods"][0]["version"] == "2.2.5"
+              assert all(dependency["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dependency in info["dependencies"]["cnc"] if dependency["mandatory"])
+          assert list(Path("mods").glob("geckolib-forge-*.jar"))
+          assert {file.name for file in resources.glob("*.json")} == upstream
+
+          expected = {"cnc:wolverine": (3, 1, 1), "cnc:caribou": (5, 2, 4),
+                      "cnc:greywolf": (5, 2, 4)}
+          enabled = {}
+          for path in resources.glob("*.json"):
+              entry = json.loads(path.read_text())
+              if entry["type"] == "forge:none":
+                  continue
+              assert entry["type"] == "forge:add_spawns"
+              assert entry["biomes"].startswith("#cnc:")
+              tag = Path("kubejs/data/cnc/tags/worldgen/biome") / (entry["biomes"].split(":")[1] + ".json")
+              biomes = json.loads(tag.read_text())
+              assert biomes["replace"] and biomes["values"]
+              assert all(value.startswith("minecraft:") if isinstance(value, str)
+                         else value["id"].startswith("terralith:") and value["required"] is False
+                         for value in biomes["values"])
+              spawn = entry["spawners"]
+              enabled[spawn["type"]] = tuple(spawn[field] for field in ("weight", "minCount", "maxCount"))
+          assert enabled == expected
+
+          config = tomllib.loads(Path("config/crittersncrawlers-common.toml").read_text())
+          assert set(key for key, value in config["Critter Spawning"].items() if value) == {
+              "Wolverine Spawning", "Caribou Spawning", "Timber Wolf Spawning"
+          }
+          assert not any(config["Crawler Spawning"].values())
+
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as pack:
+              manifest = json.loads(pack.read("manifest.json"))
+              assert {"projectID": 979755, "fileID": 7236871, "required": True} in manifest["files"]
+              assert not any("critters n' crawlers" in name.lower() and name.endswith(".jar") for name in pack.namelist())
+              assert all("overrides/" + file.as_posix() in pack.namelist()
+                         for file in resources.glob("*.json"))
+              schematic_dir = "overrides/config/starterstructure/schematics/"
+              schematics = {name for name in pack.namelist()
+                            if name.startswith(schematic_dir) and name.endswith(".nbt")}
+              assert schematics == {schematic_dir + "tower14.nbt"}
+          PY
+
+      - name: Sprawdzenie zależności, spawnu i manifestu sobola
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/tobys-mobs.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/7657/382/tobys_mobs-1.0.0-forge-1.20.1.jar%20new%20foods.jar' \
+            --output "$mod"
+          echo "769e872e64768537751e21d93d604ae127507363bb453cfca3803cde871855d0  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          prefix = "data/tobys_mobs/forge/biome_modifier/"
+          resources = Path("kubejs") / prefix
+          with ZipFile(sys.argv[1]) as jar:
+              info = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert info["mods"][0]["modId"] == "tobys_mobs"
+              assert all(dep["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dep in info["dependencies"]["tobys_mobs"] if dep["mandatory"])
+              upstream = {Path(path).name for path in jar.namelist()
+                          if path.startswith(prefix) and path.endswith(".json")}
+          overrides = {path.name: json.loads(path.read_text()) for path in resources.glob("*.json")}
+          assert overrides.keys() == upstream
+          active = [entry for entry in overrides.values() if entry["type"] != "forge:none"]
+          assert active == [{
+              "type": "forge:add_spawns",
+              "biomes": ["minecraft:snowy_taiga", "minecraft:old_growth_spruce_taiga"],
+              "spawners": {"type": "tobys_mobs:russian_sable", "weight": 3, "minCount": 1, "maxCount": 1}
+          }]
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as pack:
+              manifest = json.loads(pack.read("manifest.json"))
+              assert {"projectID": 1429474, "fileID": 7657382, "required": True} in manifest["files"]
+              assert all("overrides/" + path.as_posix() in pack.namelist() for path in resources.glob("*.json"))
+              assert not any("tobys_mobs" in path.lower() and path.endswith(".jar") for path in pack.namelist())
+          PY
+
+
+      - name: Sprawdzenie żmii, pająków i reguł ukąszeń
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/ophidiophobia.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/8123/379/Ophidiophobia-forge-1.20.1-1.1.jar' \
+            --output "$mod"
+          echo "d4a93549c44ec955199831ec8e743ff06f87b27e6666f13fe2d58041b976f4d9  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          def read(path):
+              return json.loads(Path(path).read_text())
+
+          prefix = "data/ophidiophobia/forge/biome_modifier/"
+          resource = Path("kubejs") / prefix
+          with ZipFile(sys.argv[1]) as jar:
+              metadata = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert metadata["mods"][0]["modId"] == "ophidiophobia"
+              assert all(dep["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dep in metadata["dependencies"]["ophidiophobia"] if dep["mandatory"])
+              upstream = {Path(name).name for name in jar.namelist()
+                          if name.startswith(prefix) and name.endswith(".json")}
+              antidote = json.loads(jar.read("data/ophidiophobia/recipes/snake_venom_recipe.json"))
+              assert antidote["result"]["item"] == "ophidiophobia:anti_venom"
+              assert antidote["key"]["b"]["item"] == "ophidiophobia:snake_venom_bottle"
+          assert list(Path("mods").glob("geckolib-forge-*.jar"))
+          overrides = {path.name: read(path) for path in resource.glob("*.json")}
+          assert overrides.keys() == upstream
+          assert overrides["bone_snake_biome_modifier.json"]["type"] == "forge:none"
+          active = [entry for entry in overrides.values() if entry["type"] != "forge:none"]
+          assert len(active) == 1
+          assert active[0]["type"] == "forge:add_spawns"
+          assert active[0]["biomes"] == "#awr:european_adder_habitat"
+          habitat = Path("kubejs/data/awr/tags/worldgen/biome/european_adder_habitat.json")
+          members = read(habitat)["values"]
+          assert "minecraft:plains" in members
+          assert {"id": "terralith:shield", "required": False} in members
+          assert all(not member["required"] for member in members if isinstance(member, dict))
+          substrate = Path("kubejs/data/ophidiophobia/tags/blocks/valid_snake_spawn.json")
+          ground = read(substrate)
+          assert ground["replace"] is False
+          assert {"minecraft:stone", "minecraft:gravel"} <= set(ground["values"])
+          assert active[0]["spawners"] == {
+              "type": "ophidiophobia:european_adder", "weight": 25, "minCount": 1, "maxCount": 1
+          }
+
+          data = Path("kubejs/data/awr")
+          cave = read(data / "forge/biome_modifier/cave_spider.json")
+          assert cave["biomes"] == "#minecraft:is_overworld"
+          assert cave["spawners"] == {"type": "minecraft:cave_spider", "weight": 6, "minCount": 1, "maxCount": 1}
+          badmobs = tomllib.loads(Path("config/badmobs-common.toml").read_text())
+          assert badmobs["minecraft"]["cave_spider"]["allowNormalSpawning"]
+          assert not badmobs["minecraft"]["cave_spider"]["allowSpawners"]
+          spawn = read("config/incontrol/spawn.json")
+          for mob, restriction in (
+              ("minecraft:cave_spider", {"seesky": True}),
+              ("minecraft:cave_spider", {"minheight": 40}),
+              ("minecraft:cave_spider", {"minlight": 1}),
+              ("minecraft:cave_spider", {"biome": "minecraft:deep_dark"}),
+              ("ophidiophobia:european_adder", {"seesky": False}),
+          ):
+              assert {"mob": mob, "dimension": "minecraft:overworld", "result": "deny", **restriction} in spawn
+          assert {"mob": ["minecraft:spider", "minecraft:cave_spider"], "remove": "minecraft:spider_eye"} in read("config/incontrol/loot.json")
+          sizes = read("config/random_mob_sizes.json")["scaling_overrides"]
+          assert sizes["minecraft:cave_spider"]["scaling"] < sizes["minecraft:spider"]["scaling"]
+          assert sizes["minecraft:cave_spider"]["scale_speed"] == "none"
+
+          bite = read(data / "advancements/wildlife/venomous_bite.json")
+          assert bite["requirements"] == [["adder", "cave_spider"]]
+          assert {rule["conditions"]["damage"]["type"]["direct_entity"]["type"]
+                  for rule in bite["criteria"].values()} == {"ophidiophobia:european_adder", "minecraft:cave_spider"}
+          assert all(rule["trigger"] == "minecraft:entity_hurt_player"
+                     and rule["conditions"]["damage"]["blocked"] is False for rule in bite["criteria"].values())
+          assert bite["rewards"]["function"] == "awr:wildlife/venomous_bite"
+          rewards = data / "functions/wildlife/venomous_bite.mcfunction"
+          assert rewards.read_text().splitlines() == [
+              "effect give @s minecraft:slowness 5 0 true",
+              "effect give @s minecraft:weakness 7 0 true",
+              "advancement revoke @s only awr:wildlife/venomous_bite"
+          ]
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as pack:
+              manifest = json.loads(pack.read("manifest.json"))
+              assert {"projectID": 1400153, "fileID": 8123379, "required": True} in manifest["files"]
+              assert all("overrides/" + file.as_posix() in pack.namelist()
+                         for file in (*resource.glob("*.json"), habitat, substrate, rewards))
+              assert not any("ophidiophobia" in name.lower() and name.endswith(".jar") for name in pack.namelist())
+          PY
+
+      - name: Sprawdzenie rysia i filtrowania fauny More Wildlife
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/more-wildlife.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/5756/059/more_wildlife-6.0.0%20HOT%20fix.jar' \
+            --output "$mod"
+          echo "461ee2ff3e97266fa4a23b06fbb8f504aafbf0b218dd4c0fb2f49fd1b16444a5  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import subprocess
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          def read(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          prefix = "data/more_wildlife/forge/biome_modifier/"
+          upstream_types = set()
+          features = set()
+          with ZipFile(sys.argv[1]) as jar:
+              info = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert info["mods"][0]["modId"] == "more_wildlife"
+              assert all(dep["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dep in info["dependencies"]["more_wildlife"] if dep["mandatory"])
+              for name in jar.namelist():
+                  if not (name.startswith(prefix) and name.endswith(".json")):
+                      continue
+                  rule = json.loads(jar.read(name))
+                  if rule["type"] == "forge:add_features":
+                      features.add(Path(name).name)
+                  else:
+                      assert rule["type"] == "forge:add_spawns"
+                      entries = rule["spawners"]
+                      if isinstance(entries, dict):
+                          entries = [entries]
+                      upstream_types.update(entry["type"] for entry in entries)
+          assert list(Path("mods").glob("geckolib-forge-*.jar"))
+          assert "more_wildlife:lynx" in upstream_types
+
+          overrides = Path("kubejs") / prefix
+          spawn = read(overrides / "lynx_biome_modifier.json")
+          assert spawn["biomes"] == "#awr:eurasian_lynx_habitat"
+          assert spawn["spawners"] == {"type": "more_wildlife:lynx", "weight": 8, "minCount": 1, "maxCount": 1}
+          assert all(read(overrides / name)["type"] == "forge:none" for name in features)
+
+          data = Path("kubejs/data/awr")
+          exclusion_path = data / "tags/entity_types/suppressed_more_wildlife.json"
+          exclusions = read(exclusion_path)["values"]
+          assert {entry["id"] for entry in exclusions} == upstream_types - {"more_wildlife:lynx"}
+          assert all(entry["required"] is False for entry in exclusions)
+          removal = read(data / "forge/biome_modifier/filter_more_wildlife.json")
+          assert removal == {"type": "forge:remove_spawns", "biomes": {"type": "forge:any"},
+                             "entity_types": "#awr:suppressed_more_wildlife"}
+          habitat = data / "tags/worldgen/biome/eurasian_lynx_habitat.json"
+          assert {"minecraft:taiga", "minecraft:forest"} <= {v for v in read(habitat)["values"] if isinstance(v, str)}
+
+          bytecode = subprocess.check_output(
+              ["javap", "-c", "-p", "-classpath", sys.argv[1], "net.mcreator.morewildlife.entity.LynxEntity"],
+              text=True
+          )
+          goals = bytecode.split("protected void m_8099_();", 1)[1].split("\n\n", 1)[0]
+          assert "HurtByTargetGoal" in goals and "world/entity/animal/Rabbit" in goals
+          assert "world/entity/player/Player" not in goals
+
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as archive:
+              manifest = json.loads(archive.read("manifest.json"))
+              assert {"projectID": 979143, "fileID": 5756059, "required": True} in manifest["files"]
+              for file in (overrides / "lynx_biome_modifier.json", exclusion_path, habitat):
+                  assert "overrides/" + file.as_posix() in archive.namelist()
+              assert not any("more_wildlife" in name.lower() and name.endswith(".jar") for name in archive.namelist())
+          PY

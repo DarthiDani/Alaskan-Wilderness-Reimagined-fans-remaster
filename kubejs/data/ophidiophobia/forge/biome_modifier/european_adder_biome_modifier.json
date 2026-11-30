@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#awr:european_adder_habitat",
+  "spawners": {
+    "type": "ophidiophobia:european_adder",
+    "weight": 25,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

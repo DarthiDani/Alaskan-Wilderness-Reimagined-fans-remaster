@@ -1,0 +1,613 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "more_wildlife:aadvark",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:aardwolf",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:africainelephant",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:africanbuffalo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:africiandog",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:albinotiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:alligator",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:annaconda",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:aoudad",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:arabianorxy",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:articseal",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:asianelephant",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:baboon",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:badger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:bengaltiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:bison",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:blackbear",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:blackjaguar",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:blackleopard",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:blackmanba",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:blackrhino",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:blacktiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:bongo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:bonobo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:bosstigerking",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:braziliantapir",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:brownhyena",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:bull",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:caiman",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:capucinmonkey",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:capybara",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:caracal",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:cassowary",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:chameleon",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:cheetah",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:chimpazee",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:cloudedleopard",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:cobra",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:coralsnake",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:cougar",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:crocodile",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:damagazelle",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:deer",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:dingo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:doe",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:doktorhyena",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:domesticgoat",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:duck",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:eagle",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:emperorpeguin",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:emu",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:fallowdeer",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:fallowdoe",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:femalemoose",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:fenec",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:flamingo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:frilledlizard",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:galapagostortise",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:gardensnake",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:gazelle",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:gemsbox",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:gilamonster",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:giraffe",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:goldentiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:goose",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:gorilla",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:grantgazelle",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:gravial",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:greatkudu",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:greatkudufe",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:grizzly",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:hippopatumus",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:honeybader",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:hyena",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:ibex",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:iguana",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:impala",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:indianrhino",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:jackal",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:jaguar",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:kangaroo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:kingcheetah",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:koala",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:komododragon",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:largibbonfemale",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:largibbonmale",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:leopard",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:leopardseal",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:lion",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:lioness",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:lizard",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:malisiantiapir",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:mandrill",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:marmot",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:meerkat",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:moose",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:nilmonitor",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:okapi",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:orangesnake",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:orangutan",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:orangutanf",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:ostrich",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:pangolin",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:pigon",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:plainszebra",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:platypus",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:polarbear",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:porcupine",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:prewalzkihorse",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:pronghron",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:pronghronfemale",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:pygmyhippo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:python",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:raccon",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:redhartebeest",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:redpanda",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:redriverhog",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:ringtaillemur",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:sableantelope",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:sandcatt",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:sandsnake",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:saola",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:sealion",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:serval",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:siaga",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:siberiantiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:simitryorxy",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:slothbear",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:snowleopard",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:spotlesshyena",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:spottlesscheetah",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:spritedhyena",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:squirrel",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:stunkk",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:sumatrantiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:tasmaniandevil",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:tortise",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:toucan",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:vulture",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:warthog",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:waterbuffalo",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:whiteblacktiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:whitehyena",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:whitelion",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:whitelionnes",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:whiterhino",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:whitetiger",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:wildboar",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:wildebeest",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:wombat",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:worveline",
+      "required": false
+    },
+    {
+      "id": "more_wildlife:zebra",
+      "required": false
+    }
+  ]
+}

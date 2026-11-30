@@ -1,0 +1,120 @@
+name: Alaskan Wilderness Reimagined — test tajgi
+run-name: "AWR / PR #${{ github.event.pull_request.number }} / konfiguracja tajgi"
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'config/legendarysurvivaloverhaul/**'
+      - 'config/spoiled-common.toml'
+      - 'config/sereneseasons/fertility.toml'
+      - 'config/alexsmobs/*_spawns.json'
+      - 'config/incontrol/spawn.json'
+      - 'config/c2me.toml'
+      - 'kubejs/**'
+      - '.github/workflows/test-taiga.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Sprawdzenie zimy, żywności i reguł fauny
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie źródeł
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Walidacja konfiguracji tajgi
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          config = Path("config")
+
+          def toml(path):
+              with (config / path).open("rb") as file:
+                  return tomllib.load(file)
+
+          def read_json(path):
+              return json.loads((config / path).read_text(encoding="utf-8"))
+
+          climate = toml("legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml")["temperature"]
+          winter = climate["integration"]["seasons"]["temperate"]["winter"]
+          assert climate["wetness"]["Wetness Enabled"]
+          assert climate["wetness"]["Wetness Modifier"] < 0
+          assert winter["Mid Winter Modifier"] < winter["Early Winter Modifier"] < 0
+
+          food = toml("spoiled-common.toml")
+          storage = dict(entry.split(",", 1) for entry in food["General"]["containerModifier"])
+          assert 0 < float(storage["minecraft:barrel"]) < float(storage["minecraft:chest"])
+          assert food["Compatibility"]["saltCompat"]
+          assert toml("sereneseasons/fertility.toml")["general"]["seasonal_crops"]
+
+          for animal in ("grizzly_bear", "moose"):
+              groups = read_json(f"alexsmobs/{animal}_spawns.json")["biomes"]
+              assert groups
+              assert all(
+                  condition["type"] == "REGISTRY_NAME"
+                  and condition["value"].startswith(("minecraft:", "terralith:"))
+                  and not condition["negate"]
+                  for group in groups
+                  for condition in group
+              )
+
+          c2me = toml("c2me.toml")
+          assert c2me["vanillaWorldGenOptimizations"]["optimizeAquifer"] is False
+          for folder in ("function", "functions"):
+              tag = Path("kubejs/data/minecraft/tags") / folder / "load.json"
+              assert {"id": "cancel_terralith:cancel_setup", "required": False} in json.loads(tag.read_text())["values"]
+
+          spawn = read_json("incontrol/spawn.json")
+          filter_rule = next(
+              rule for rule in spawn
+              if rule.get("dimension") == "minecraft:overworld"
+              and isinstance(rule.get("mob"), list)
+              and "minecraft:zombie" in rule["mob"]
+          )
+          assert filter_rule["result"] == "deny"
+          assert {"minecraft:zombie", "minecraft:skeleton", "minecraft:creeper"} <= set(filter_rule["mob"])
+          assert {"minecraft:wolf", "alexsmobs:grizzly_bear", "alexsmobs:moose"}.isdisjoint(filter_rule["mob"])
+          PY
+
+      - name: Sprawdzenie reguł receptur integracyjnych
+        shell: bash
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict')
+          const { readFileSync } = require('node:fs')
+          const { runInNewContext } = require('node:vm')
+          const script = readFileSync('kubejs/server_scripts/optional_integration_recipes.js', 'utf8')
+          const collect = (mods, items) => {
+            const files = new Map()
+            runInNewContext(script, {
+              ServerEvents: { highPriorityData: callback => callback({
+                add: (path, json) => {
+                  assert(!files.has(path))
+                  const recipe = JSON.parse(json)
+                  assert.equal(recipe.type, 'forge:conditional')
+                  assert.equal(recipe['forge:conditions'][0].type, 'forge:false')
+                  files.set(path, recipe)
+                }
+              }) },
+              Platform: { isLoaded: id => mods.includes(id) },
+              Item: { exists: id => items.includes(id) }
+            })
+            return files
+          }
+          const current = collect(['farmersrespite', 'immersive_weathering'], [])
+          assert.equal(current.size, 71)
+          assert(current.has('farmersrespite:recipes/filling/strong_apple_cider.json'))
+          assert(current.has('immersive_weathering:recipes/simplefarming/plum_leaf_pile.json'))
+          const withCreate = collect(['farmersrespite', 'immersive_weathering', 'create'], ['simplefarming:plum_leaves'])
+          assert.equal(withCreate.size, 8)
+          assert(!withCreate.has('immersive_weathering:recipes/simplefarming/plum_leaf_pile.json'))
+          assert.equal(collect([], []).size, 0)
+          JS

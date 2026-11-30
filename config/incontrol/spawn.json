@@ -1,5 +1,43 @@
 [
   {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "seesky": true,
+    "result": "deny"
+  },
+  {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "minheight": 40,
+    "result": "deny"
+  },
+  {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "minlight": 1,
+    "result": "deny"
+  },
+  {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "biome": "minecraft:deep_dark",
+    "result": "deny"
+  },
+  {
+    "mob": "ophidiophobia:european_adder",
+    "dimension": "minecraft:overworld",
+    "seesky": false,
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "alexsmobs:rattlesnake",
+      "naturalist:rattlesnake"
+    ],
+    "dimension": "minecraft:overworld",
+    "result": "deny"
+  },
+  {
     "mob": "minecraft:spider",
     "seesky": true,
     "result": "deny"
@@ -7,6 +45,34 @@
   {
     "mob": "minecraft:spider",
     "minheight": 40,
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:skeleton",
+      "minecraft:creeper",
+      "minecraft:phantom",
+      "alexsmobs:dropbear",
+      "alexsmobs:gorilla",
+      "alexsmobs:capuchin_monkey",
+      "alexsmobs:crocodile",
+      "alexsmobs:anaconda",
+      "alexsmobs:elephant",
+      "alexsmobs:kangaroo",
+      "naturalist:bear",
+      "naturalist:moose",
+      "naturalist:elephant",
+      "naturalist:giraffe",
+      "naturalist:hippo",
+      "naturalist:lion",
+      "naturalist:rhino",
+      "naturalist:zebra",
+      "wildernature:cassowary",
+      "wildernature:penguin",
+      "wildernature:red_wolf"
+    ],
+    "dimension": "minecraft:overworld",
     "result": "deny"
   }
 ]

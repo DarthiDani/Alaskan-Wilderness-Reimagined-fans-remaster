@@ -1,0 +1,30 @@
+["Critter Spawning"]
+"Wolverine Spawning" = true
+"Caribou Spawning" = true
+"Timber Wolf Spawning" = true
+"Elk Spawning" = false
+"Coyote Spawning" = false
+"White-Tailed Deer Spawning" = false
+"Cougar Spawning" = false
+"Ringtail Spawning" = false
+"Giant Boar Spawning" = false
+"Goose Spawning" = false
+"Black Bear Spawning" = false
+"Beaver Spawning" = false
+"Mouse Spawning" = false
+"Snake Spawning" = false
+"Rattlesnake Spawning" = false
+"Pit Viper Spawning" = false
+"Turkey Spawning" = false
+"Skunk Spawning" = false
+"Marmot Spawning" = false
+"Mule Deer Spawning" = false
+
+["Crawler Spawning"]
+"Wendigo Spawning" = false
+"Bewitched Timber Wolf Spawning" = false
+"Chupacabra Spawning" = false
+"Squonk Spawning" = false
+"Howler Spawning" = false
+"Sasquatch Spawning" = false
+"Wechuge Spawning" = false
