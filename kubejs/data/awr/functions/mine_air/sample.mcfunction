@@ -1,0 +1,1 @@
+execute at @e[type=minecraft:marker,tag=awr_bad_air,distance=..10,sort=nearest,limit=1] if block ~ ~3 ~ minecraft:andesite positioned ~-2.5 ~ ~-2.5 if entity @s[dx=4,dy=2,dz=4] run scoreboard players set @s awr_air_here 1

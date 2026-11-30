@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "awr:stara_sztolnia",
+  "size": 0,
+  "max_distance_from_center": 32,
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "start_height": {
+    "absolute": -12
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "biomes": "#awr:has_structure/stara_sztolnia",
+  "use_expansion_hack": false
+}
