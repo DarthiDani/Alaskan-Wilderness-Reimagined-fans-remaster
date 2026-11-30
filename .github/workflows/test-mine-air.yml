@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - 'kubejs/data/awr/**'
-      - 'kubejs/data/minecraft/tags/functions/tick.json'
+      - 'kubejs/data/minecraft/tags/functions/load.json'
       - '.github/scripts/generate-old-adit.cjs'
       - '.github/scripts/test-mine-air.py'
       - '.github/workflows/test-mine-air.yml'

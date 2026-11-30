@@ -96,16 +96,20 @@ assert placement["placement"]["spacing"] > placement["placement"]["separation"] 
 assert structure["biomes"] == "#awr:has_structure/stara_sztolnia"
 assert "minecraft:taiga" in read_json(DATA / "tags/worldgen/biome/has_structure/stara_sztolnia.json")["values"]
 
-tag = read_json(ROOT / "minecraft/tags/functions/tick.json")
-assert tag == {"replace": False, "values": ["awr:mine_air/clock"]}
+tag = read_json(ROOT / "minecraft/tags/functions/load.json")
+assert "awr:mine_air/load" in tag["values"]
+assert {"id": "cancel_terralith:cancel_setup", "required": False} in tag["values"]
 functions = DATA / "functions/mine_air"
-clock = (functions / "clock.mcfunction").read_text()
+startup = (functions / "load.mcfunction").read_text()
 setup = (functions / "setup.mcfunction").read_text()
 sample = (functions / "sample.mcfunction").read_text()
 loop = (functions / "sample_all.mcfunction").read_text(encoding="utf-8")
-assert "awr_air_clock matches 20.. run function awr:mine_air/sample_all" in clock
-for objective in ("awr_air_clock", "awr_air_here", "awr_air_time"):
+assert startup.splitlines()[0] == "execute unless data storage awr:mine_air initialized run function awr:mine_air/setup"
+for script in (startup, loop):
+    assert "schedule function awr:mine_air/sample_all 1s replace" in script
+for objective in ("awr_air_here", "awr_air_time"):
     assert f"scoreboard objectives add {objective} dummy" in setup
+assert "data modify storage awr:mine_air initialized set value 1b" in setup
 assert "type=minecraft:marker,tag=awr_bad_air,distance=..10,sort=nearest,limit=1" in sample
 assert "if block ~ ~3 ~ minecraft:andesite positioned ~-2.5 ~ ~-2.5 if entity @s[dx=4,dy=2,dz=4]" in sample
 assert "@a[gamemode=!creative,gamemode=!spectator]" in loop

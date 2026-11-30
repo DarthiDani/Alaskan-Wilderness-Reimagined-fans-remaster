@@ -1,5 +1,9 @@
 {
-    "values": [
-        "cancel_terralith:cancel_setup"
-    ]
+  "values": [
+    {
+      "id": "cancel_terralith:cancel_setup",
+      "required": false
+    },
+    "awr:mine_air/load"
+  ]
 }

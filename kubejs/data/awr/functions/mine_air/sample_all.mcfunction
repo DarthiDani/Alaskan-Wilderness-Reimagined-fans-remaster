@@ -1,4 +1,4 @@
-scoreboard players set #clock awr_air_clock 0
+schedule function awr:mine_air/sample_all 1s replace
 scoreboard players set @a awr_air_here 0
 execute as @a[gamemode=!creative,gamemode=!spectator] at @s run function awr:mine_air/sample
 scoreboard players reset @a[scores={awr_air_here=0}] awr_air_time
