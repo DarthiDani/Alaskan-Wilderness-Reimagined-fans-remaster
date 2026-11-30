@@ -1,0 +1,27 @@
+name: Alaskan Wilderness Reimagined — test sztolni
+run-name: "AWR / PR #${{ github.event.pull_request.number }} / złe powietrze"
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'kubejs/data/awr/**'
+      - 'kubejs/data/minecraft/tags/functions/tick.json'
+      - '.github/scripts/generate-old-adit.cjs'
+      - '.github/scripts/test-mine-air.py'
+      - '.github/workflows/test-mine-air.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Sprawdzenie schematu i reguł powietrza
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie źródeł
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Sprawdzenie danych sztolni
+        run: python3 .github/scripts/test-mine-air.py

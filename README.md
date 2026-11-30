@@ -43,6 +43,14 @@ Workflow [Build CurseForge modpack](.github/workflows/build-curseforge.yml) budu
 
 Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata może mieć własne ustawienia w `serverconfig/`.
 
+## Złe powietrze w opuszczonej sztolni
+
+W nowych chunkach lasu i tajgi może wygenerować się rzadka sztolnia z zejściem po drabinie. Zagrożenie obejmuje jedną boczną komorę z łupem. Główny chodnik jest drogą odwrotu. Po około 8 sekundach gracz dostaje ostrzeżenie, po 20 sekundach zaczyna odczuwać lekkie osłabienie i wolniej kopie. Od 40 sekund traci pół serca co około 5 sekund.
+
+Po opuszczeniu komory obrażenia ustają, a efekty wygasają w ciągu 3 sekund. Przepływ powietrza przywraca wykucie korka z andezytu w stropie pod kratą wywietrznika. Mechanika działa w Survival i Adventure. Wytrzymałość płuc, maski i zatrucia w innych podziemiach nie zmieniają się.
+
+Do sprawdzenia w świecie testowym użyj `/locate structure awr:stara_sztolnia`. [Reguły zagrożenia](kubejs/data/awr/functions/mine_air/)
+
 ## Katalog modów
 
 Katalog obejmuje **152 aktywne pliki JAR** oraz **1 wyłączony plik** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
