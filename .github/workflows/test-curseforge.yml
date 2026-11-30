@@ -169,3 +169,83 @@ jobs:
               assert not any("tobys_mobs" in path.lower() and path.endswith(".jar") for path in pack.namelist())
           PY
 
+
+      - name: Sprawdzenie żmii, pająków i reguł ukąszeń
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/ophidiophobia.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/8123/379/Ophidiophobia-forge-1.20.1-1.1.jar' \
+            --output "$mod"
+          echo "d4a93549c44ec955199831ec8e743ff06f87b27e6666f13fe2d58041b976f4d9  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          def read(path):
+              return json.loads(Path(path).read_text())
+
+          prefix = "data/ophidiophobia/forge/biome_modifier/"
+          resource = Path("kubejs") / prefix
+          with ZipFile(sys.argv[1]) as jar:
+              metadata = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert metadata["mods"][0]["modId"] == "ophidiophobia"
+              assert all(dep["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dep in metadata["dependencies"]["ophidiophobia"] if dep["mandatory"])
+              upstream = {Path(name).name for name in jar.namelist()
+                          if name.startswith(prefix) and name.endswith(".json")}
+              antidote = json.loads(jar.read("data/ophidiophobia/recipes/snake_venom_recipe.json"))
+              assert antidote["result"]["item"] == "ophidiophobia:anti_venom"
+              assert antidote["key"]["b"]["item"] == "ophidiophobia:snake_venom_bottle"
+          assert list(Path("mods").glob("geckolib-forge-*.jar"))
+          overrides = {path.name: read(path) for path in resource.glob("*.json")}
+          assert overrides.keys() == upstream
+          active = [entry for entry in overrides.values() if entry["type"] != "forge:none"]
+          assert len(active) == 1
+          assert active[0]["type"] == "forge:add_spawns"
+          assert active[0]["spawners"] == {
+              "type": "ophidiophobia:european_adder", "weight": 4, "minCount": 1, "maxCount": 1
+          }
+
+          data = Path("kubejs/data/awr")
+          cave = read(data / "forge/biome_modifier/cave_spider.json")
+          assert cave["biomes"] == ["minecraft:dripstone_caves", "minecraft:lush_caves"]
+          assert cave["spawners"] == {"type": "minecraft:cave_spider", "weight": 3, "minCount": 1, "maxCount": 1}
+          badmobs = tomllib.loads(Path("config/badmobs-common.toml").read_text())
+          assert badmobs["minecraft"]["cave_spider"]["allowNormalSpawning"]
+          assert not badmobs["minecraft"]["cave_spider"]["allowSpawners"]
+          spawn = read("config/incontrol/spawn.json")
+          for mob, restriction in (
+              ("minecraft:cave_spider", {"seesky": True}),
+              ("minecraft:cave_spider", {"minheight": 40}),
+              ("ophidiophobia:european_adder", {"seesky": False}),
+          ):
+              assert {"mob": mob, "dimension": "minecraft:overworld", "result": "deny", **restriction} in spawn
+          assert {"mob": ["minecraft:spider", "minecraft:cave_spider"], "remove": "minecraft:spider_eye"} in read("config/incontrol/loot.json")
+          sizes = read("config/random_mob_sizes.json")["scaling_overrides"]
+          assert sizes["minecraft:cave_spider"]["scaling"] < sizes["minecraft:spider"]["scaling"]
+          assert sizes["minecraft:cave_spider"]["scale_speed"] == "none"
+
+          bite = read(data / "advancements/wildlife/venomous_bite.json")
+          assert bite["requirements"] == [["adder", "cave_spider"]]
+          assert {rule["conditions"]["damage"]["type"]["direct_entity"]["type"]
+                  for rule in bite["criteria"].values()} == {"ophidiophobia:european_adder", "minecraft:cave_spider"}
+          assert all(rule["trigger"] == "minecraft:entity_hurt_player"
+                     and rule["conditions"]["damage"]["blocked"] is False for rule in bite["criteria"].values())
+          assert bite["rewards"]["function"] == "awr:wildlife/venomous_bite"
+          rewards = data / "functions/wildlife/venomous_bite.mcfunction"
+          assert rewards.read_text().splitlines() == [
+              "effect give @s minecraft:slowness 5 0 true",
+              "effect give @s minecraft:weakness 7 0 true",
+              "advancement revoke @s only awr:wildlife/venomous_bite"
+          ]
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as pack:
+              manifest = json.loads(pack.read("manifest.json"))
+              assert {"projectID": 1400153, "fileID": 8123379, "required": True} in manifest["files"]
+              assert all("overrides/" + file.as_posix() in pack.namelist()
+                         for file in (*resource.glob("*.json"), rewards))
+              assert not any("ophidiophobia" in name.lower() and name.endswith(".jar") for name in pack.namelist())
+          PY

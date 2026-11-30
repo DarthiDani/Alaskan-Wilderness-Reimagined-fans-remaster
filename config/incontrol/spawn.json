@@ -1,5 +1,31 @@
 [
   {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "seesky": true,
+    "result": "deny"
+  },
+  {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "minheight": 40,
+    "result": "deny"
+  },
+  {
+    "mob": "ophidiophobia:european_adder",
+    "dimension": "minecraft:overworld",
+    "seesky": false,
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "alexsmobs:rattlesnake",
+      "naturalist:rattlesnake"
+    ],
+    "dimension": "minecraft:overworld",
+    "result": "deny"
+  },
+  {
     "mob": "minecraft:spider",
     "seesky": true,
     "result": "deny"

@@ -37,7 +37,7 @@ Workflow [Build CurseForge modpack](.github/workflows/build-curseforge.yml) budu
 | Start świata | [Biome Spawn Point](config/biomespawnpoint/spawnbiomes.txt) wskazuje `minecraft:forest`. [Starter Structure](config/starterstructure.json5) ma włączone generowanie i wymuszenie precyzyjnego spawnu. Paczka zawiera [schemat wieży Annoy](config/starterstructure/schematics/tower14.nbt). Alaskan Lookout Tower dodaje również odrębne wieże generowane podczas eksploracji. |
 | Zdrowie i klimat | [Legendary Survival Overhaul](config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml) ma włączone pragnienie, temperaturę, przebudowę zdrowia i obrażenia części ciała. Naturalna regeneracja zdrowia z pełnego głodu jest wyłączona. [Serene Seasons](config/sereneseasons/) zarządza sezonami i płodnością upraw. |
 | Żywność | Farmer’s Delight, Brewin’ And Chewin’, Farmer’s Respite i Simple Farming dostarczają składniki i receptury. Cook your food, Spoiled oraz Nutritional Balance wpływają odpowiednio na obróbkę, trwałość i różnorodność diety. Receptury można sprawdzać w JEI. |
-| Pająki | [Bad Mobs](config/badmobs-common.toml) blokuje naturalny spawn i spawnery dla `minecraft:cave_spider`, pozostawiając dozwolone jajka. Zwykły `minecraft:spider` ma wyłączone spawnery w Bad Mobs, a [In Control!](config/incontrol/spawn.json) odrzuca jego spawn z widokiem nieba lub od Y=40. [Nyf’s Spiders](config/nyfsspiders.toml) wpływa na poruszanie się. Random Mob Sizes może skalować istniejące typy stworzeń. |
+| Pająki | Zwykły pająk ma zablokowany spawn przy dostępie do nieba i od Y=40. Pająk jaskiniowy ma dodatkową, rzadką regułę dla dwóch biomów jaskiń. Wspinanie obsługuje Nyf’s Spiders. |
 | Grafika i atmosfera | Embeddium odpowiada za renderer, Oculus za shadery, a EMF i ETF za dodatkowe możliwości paczek zasobów. [Katalog resourcepacks](resourcepacks/) zawiera m.in. Fresh Animations i pakiety dźwiękowe, których włączenie zależy od profilu. Distant Horizons jest wyłączony. |
 | Zgodność i modyfikacje | Connector i Forgified Fabric API obsługują mody Fabric uruchamiane w tym profilu Forge, między innymi C2ME i Dynamic Surroundings. [KubeJS](kubejs/) zawiera m.in. dane tagów biomów Serene Seasons. |
 
@@ -58,9 +58,17 @@ Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata mo
 
 W tej konfiguracji C2ME opcja `optimizeAquifer` jest wyłączona po awariach podczas generowania terenu. KubeJS traktuje funkcję `cancel_terralith:cancel_setup` jako opcjonalną i pomija receptury integracyjne zależne od brakującego Create lub brakujących liści Simple Farming. [Skrypt KubeJS](kubejs/server_scripts/optional_integration_recipes.js)
 
+### Żmija i pająk jaskiniowy
+
+**Żmija zygzakowata** (`ophidiophobia:european_adder`, **European Adder**) występuje na Ałtaju. W paczce pojawia się pojedynczo i rzadko w tajdze, lasach, na łąkach i przy odsłoniętych wlotach sztolni w tych biomach. Głębokie wyrobiska są poza jej siedliskiem. Pozostałe naturalne spawny Ophidiophobia są wyłączone, podobnie jak naturalne spawny grzechotników z Alex’s Mobs i Naturalist w Overworldzie. [Fauna Ałtaju](https://altzapovednik.ru/gallery/nature/zemnovodnie-i-presmykayucshiesya.aspx) · [Wydanie Ophidiophobia](https://www.curseforge.com/minecraft/mc-mods/ophidiophobia/files/8123379)
+
+**Pająk jaskiniowy** pojawia się pojedynczo w jaskiniach naciekowych i bujnych, poniżej Y=40 i bez widoku nieba. Ustawiona waga spawnu wynosi 3. Random Mob Sizes skaluje go do 32% własnego rozmiaru bazowego i nie przyspiesza jego ruchu z powodu skali. Nyf’s Spiders odpowiada za wspinaczkę po ścianach i stropie. In Control usuwa oczy z łupu obu pająków, pozostawiając nić. [Reguły spawnu](config/incontrol/spawn.json) · [Reguły łupu](config/incontrol/loot.json)
+
+**Ukąszenie.** Trafienie przez żmiję albo pająka jaskiniowego dodaje na krótko spowolnienie i osłabienie pierwszego poziomu. Efekty modelują ograniczenie ruchu po ukąszeniu i działają razem z krótką trucizną moba. Reguła uruchamia się po trafieniu przez konkretną encję. Ophidiophobia wnosi działającą w pliku moda recepturę antidotum z dwóch kartek papieru i butelki jadu.
+
 ## Katalog modów
 
-Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **2 mody pobierane przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
+Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **3 mody pobierane przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
 
 
 ### Przetrwanie, walka i żywność
@@ -113,6 +121,7 @@ Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **2
 | [Alex's Mobs](https://www.curseforge.com/minecraft/mc-mods/alexs-mobs) | Dodaje rozbudowany zestaw zwierząt i innych stworzeń o własnych zachowaniach. | `alexsmobs-1.22.9.jar` |
 | [Critters n’ Crawlers](https://www.curseforge.com/minecraft/mc-mods/critters-n-crawlers/files/7236871) | Dostarcza rosomaka, renifera i wilka leśnego. GeckoLib jest już częścią paczki. | `Critters n' Crawlers-2.2.5-mc1.20.1.jar` (manifest CurseForge) |
 | [Toby’s Mobs](https://www.curseforge.com/minecraft/mc-mods/tobys-mobs/files/7657382) | Dostarcza sobola syberyjskiego. Paczka ogranicza jego spawn do dwóch biomów tajgi. | `tobys_mobs-1.0.0-forge-1.20.1.jar new foods.jar` (manifest CurseForge) |
+| [Ophidiophobia](https://www.curseforge.com/minecraft/mc-mods/ophidiophobia/files/8123379) | Dostarcza żmiję zygzakowatą i recepturę antidotum. Paczka filtruje naturalny spawn węży. | `Ophidiophobia-forge-1.20.1-1.1.jar` (manifest CurseForge) |
 | [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist) | Dodaje dzikie zwierzęta i ich zachowania w naturalnych siedliskach. | `naturalist-5.0pre2+forge-1.20.1.jar` |
 | [Ambient Life](https://www.curseforge.com/minecraft/mc-mods/ambient-life) | Dodaje drobne stworzenia tła, takie jak karaluchy, ćmy i muchy. | `ambient_life-1.0.0-forge-1.20.1.jar` |
 
