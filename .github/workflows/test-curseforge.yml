@@ -203,11 +203,12 @@ jobs:
           assert list(Path("mods").glob("geckolib-forge-*.jar"))
           overrides = {path.name: read(path) for path in resource.glob("*.json")}
           assert overrides.keys() == upstream
+          assert overrides["bone_snake_biome_modifier.json"]["type"] == "forge:none"
           active = [entry for entry in overrides.values() if entry["type"] != "forge:none"]
           assert len(active) == 1
           assert active[0]["type"] == "forge:add_spawns"
           assert active[0]["spawners"] == {
-              "type": "ophidiophobia:european_adder", "weight": 4, "minCount": 1, "maxCount": 1
+              "type": "ophidiophobia:european_adder", "weight": 25, "minCount": 1, "maxCount": 1
           }
 
           data = Path("kubejs/data/awr")
