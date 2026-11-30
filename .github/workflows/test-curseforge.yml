@@ -212,8 +212,8 @@ jobs:
 
           data = Path("kubejs/data/awr")
           cave = read(data / "forge/biome_modifier/cave_spider.json")
-          assert cave["biomes"] == ["minecraft:dripstone_caves", "minecraft:lush_caves"]
-          assert cave["spawners"] == {"type": "minecraft:cave_spider", "weight": 3, "minCount": 1, "maxCount": 1}
+          assert cave["biomes"] == "#minecraft:is_overworld"
+          assert cave["spawners"] == {"type": "minecraft:cave_spider", "weight": 6, "minCount": 1, "maxCount": 1}
           badmobs = tomllib.loads(Path("config/badmobs-common.toml").read_text())
           assert badmobs["minecraft"]["cave_spider"]["allowNormalSpawning"]
           assert not badmobs["minecraft"]["cave_spider"]["allowSpawners"]
@@ -221,6 +221,8 @@ jobs:
           for mob, restriction in (
               ("minecraft:cave_spider", {"seesky": True}),
               ("minecraft:cave_spider", {"minheight": 40}),
+              ("minecraft:cave_spider", {"minlight": 1}),
+              ("minecraft:cave_spider", {"biome": "minecraft:deep_dark"}),
               ("ophidiophobia:european_adder", {"seesky": False}),
           ):
               assert {"mob": mob, "dimension": "minecraft:overworld", "result": "deny", **restriction} in spawn

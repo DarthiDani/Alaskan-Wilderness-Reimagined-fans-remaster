@@ -12,6 +12,18 @@
     "result": "deny"
   },
   {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "minlight": 1,
+    "result": "deny"
+  },
+  {
+    "mob": "minecraft:cave_spider",
+    "dimension": "minecraft:overworld",
+    "biome": "minecraft:deep_dark",
+    "result": "deny"
+  },
+  {
     "mob": "ophidiophobia:european_adder",
     "dimension": "minecraft:overworld",
     "seesky": false,
