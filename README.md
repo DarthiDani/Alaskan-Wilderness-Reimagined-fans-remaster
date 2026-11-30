@@ -66,9 +66,13 @@ W tej konfiguracji C2ME opcja `optimizeAquifer` jest wyłączona po awariach pod
 
 **Ukąszenie.** Trafienie przez żmiję albo pająka jaskiniowego dodaje na krótko spowolnienie i osłabienie pierwszego poziomu. Efekty modelują ograniczenie ruchu po ukąszeniu i działają razem z krótką trucizną moba. Reguła uruchamia się po trafieniu przez konkretną encję. Ophidiophobia wnosi działającą w pliku moda recepturę antidotum z dwóch kartek papieru i butelki jadu.
 
+### Ryś euroazjatycki
+
+**Lynx** (`more_wildlife:lynx`) pojawia się pojedynczo, z wagą spawnu 8, w lasach, tajdze i wybranych leśnych biomach Terralith. Korzysta z AI moda, które pozwala mu polować m.in. na króliki i bronić się po zaatakowaniu. Lista celów polowania nie obejmuje gracza. Mod używa GeckoLib dostępnego już w paczce. Naturalny spawn pozostałych gatunków i generacja drzewa z More Wildlife są wyłączone. [Reguła siedlisk](kubejs/data/awr/tags/worldgen/biome/eurasian_lynx_habitat.json) · [Plik moda](https://www.curseforge.com/minecraft/mc-mods/more-wildlife/files/5756059)
+
 ## Katalog modów
 
-Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **3 mody pobierane przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
+Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **4 mody pobierane przez manifest CurseForge** bezpośrednio w [mods](mods/). Każdy wpis zawiera rolę moda, dokładną nazwę pliku i link do projektu autora z metadanych CurseForge. Katalog `mods/.connector/` zawiera pliki wytwarzane przez warstwę zgodności i jest pomijany przy pakowaniu ZIP. [Wersja paczki użyta do inwentaryzacji](https://github.com/DarthiDani/Alaskan-Wilderness-Reimagined-fans-remaster/tree/5ae116053941e708023cf74d3a43e7fb506017fb)
 
 
 ### Przetrwanie, walka i żywność
@@ -122,6 +126,7 @@ Katalog obejmuje **151 aktywnych plików JAR**, **2 wyłączone pliki** oraz **3
 | [Critters n’ Crawlers](https://www.curseforge.com/minecraft/mc-mods/critters-n-crawlers/files/7236871) | Dostarcza rosomaka, renifera i wilka leśnego. GeckoLib jest już częścią paczki. | `Critters n' Crawlers-2.2.5-mc1.20.1.jar` (manifest CurseForge) |
 | [Toby’s Mobs](https://www.curseforge.com/minecraft/mc-mods/tobys-mobs/files/7657382) | Dostarcza sobola syberyjskiego. Paczka ogranicza jego spawn do dwóch biomów tajgi. | `tobys_mobs-1.0.0-forge-1.20.1.jar new foods.jar` (manifest CurseForge) |
 | [Ophidiophobia](https://www.curseforge.com/minecraft/mc-mods/ophidiophobia/files/8123379) | Dostarcza żmiję zygzakowatą i recepturę antidotum. Paczka filtruje naturalny spawn węży. | `Ophidiophobia-forge-1.20.1-1.1.jar` (manifest CurseForge) |
+| [More Wildlife](https://www.curseforge.com/minecraft/mc-mods/more-wildlife/files/5756059) | Dostarcza rysia euroazjatyckiego. Reguły paczki filtrują pozostałe naturalne spawny i generację drzewa z moda. | `more_wildlife-6.0.0 HOT fix.jar` (manifest CurseForge) |
 | [Naturalist](https://www.curseforge.com/minecraft/mc-mods/naturalist) | Dodaje dzikie zwierzęta i ich zachowania w naturalnych siedliskach. | `naturalist-5.0pre2+forge-1.20.1.jar` |
 | [Ambient Life](https://www.curseforge.com/minecraft/mc-mods/ambient-life) | Dodaje drobne stworzenia tła, takie jak karaluchy, ćmy i muchy. | `ambient_life-1.0.0-forge-1.20.1.jar` |
 

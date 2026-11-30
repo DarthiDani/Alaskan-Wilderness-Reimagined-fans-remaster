@@ -262,3 +262,78 @@ jobs:
                          for file in (*resource.glob("*.json"), habitat, substrate, rewards))
               assert not any("ophidiophobia" in name.lower() and name.endswith(".jar") for name in pack.namelist())
           PY
+
+      - name: Sprawdzenie rysia i filtrowania fauny More Wildlife
+        shell: bash
+        run: |
+          mod="$RUNNER_TEMP/more-wildlife.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://edge.forgecdn.net/files/5756/059/more_wildlife-6.0.0%20HOT%20fix.jar' \
+            --output "$mod"
+          echo "461ee2ff3e97266fa4a23b06fbb8f504aafbf0b218dd4c0fb2f49fd1b16444a5  $mod" | sha256sum --check
+          python3 - "$mod" <<'PY'
+          import json
+          import subprocess
+          import sys
+          import tomllib
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          def read(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          prefix = "data/more_wildlife/forge/biome_modifier/"
+          upstream_types = set()
+          features = set()
+          with ZipFile(sys.argv[1]) as jar:
+              info = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+              assert info["mods"][0]["modId"] == "more_wildlife"
+              assert all(dep["modId"] in {"minecraft", "forge", "geckolib"}
+                         for dep in info["dependencies"]["more_wildlife"] if dep["mandatory"])
+              for name in jar.namelist():
+                  if not (name.startswith(prefix) and name.endswith(".json")):
+                      continue
+                  rule = json.loads(jar.read(name))
+                  if rule["type"] == "forge:add_features":
+                      features.add(Path(name).name)
+                  else:
+                      assert rule["type"] == "forge:add_spawns"
+                      entries = rule["spawners"]
+                      if isinstance(entries, dict):
+                          entries = [entries]
+                      upstream_types.update(entry["type"] for entry in entries)
+          assert list(Path("mods").glob("geckolib-forge-*.jar"))
+          assert "more_wildlife:lynx" in upstream_types
+
+          overrides = Path("kubejs") / prefix
+          spawn = read(overrides / "lynx_biome_modifier.json")
+          assert spawn["biomes"] == "#awr:eurasian_lynx_habitat"
+          assert spawn["spawners"] == {"type": "more_wildlife:lynx", "weight": 8, "minCount": 1, "maxCount": 1}
+          assert all(read(overrides / name)["type"] == "forge:none" for name in features)
+
+          data = Path("kubejs/data/awr")
+          exclusion_path = data / "tags/entity_types/suppressed_more_wildlife.json"
+          exclusions = read(exclusion_path)["values"]
+          assert {entry["id"] for entry in exclusions} == upstream_types - {"more_wildlife:lynx"}
+          assert all(entry["required"] is False for entry in exclusions)
+          removal = read(data / "forge/biome_modifier/filter_more_wildlife.json")
+          assert removal == {"type": "forge:remove_spawns", "biomes": {"type": "forge:any"},
+                             "entity_types": "#awr:suppressed_more_wildlife"}
+          habitat = data / "tags/worldgen/biome/eurasian_lynx_habitat.json"
+          assert {"minecraft:taiga", "minecraft:forest"} <= {v for v in read(habitat)["values"] if isinstance(v, str)}
+
+          bytecode = subprocess.check_output(
+              ["javap", "-c", "-p", "-classpath", sys.argv[1], "net.mcreator.morewildlife.entity.LynxEntity"],
+              text=True
+          )
+          goals = bytecode.split("protected void m_8099_();", 1)[1].split("\n\n", 1)[0]
+          assert "HurtByTargetGoal" in goals and "world/entity/animal/Rabbit" in goals
+          assert "world/entity/player/Player" not in goals
+
+          with ZipFile("dist/Alaskan-Wilderness-Reimagined.zip") as archive:
+              manifest = json.loads(archive.read("manifest.json"))
+              assert {"projectID": 979143, "fileID": 5756059, "required": True} in manifest["files"]
+              for file in (overrides / "lynx_biome_modifier.json", exclusion_path, habitat):
+                  assert "overrides/" + file.as_posix() in archive.namelist()
+              assert not any("more_wildlife" in name.lower() and name.endswith(".jar") for name in archive.namelist())
+          PY
