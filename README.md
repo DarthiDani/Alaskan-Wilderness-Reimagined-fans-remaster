@@ -43,15 +43,17 @@ Workflow [Build CurseForge modpack](.github/workflows/build-curseforge.yml) budu
 
 Ustawienia konfiguracyjne opisują stan plików w repozytorium. Zapis świata może mieć własne ustawienia w `serverconfig/`.
 
-## Złe powietrze w opuszczonej sztolni
+## Opuszczone sztolnie
 
-W nowych chunkach lasu i tajgi może wygenerować się rzadka sztolnia z zejściem po drabinie. Zagrożenie obejmuje jedną boczną komorę z łupem. Główny chodnik jest drogą odwrotu. Po około 8 sekundach gracz dostaje ostrzeżenie, po 20 sekundach zaczyna odczuwać lekkie osłabienie i wolniej kopie. Od 40 sekund traci pół serca co około 5 sekund.
+W nowych chunkach lasu i tajgi może wygenerować się rzadka sztolnia z zejściem po drabinie. W wariancie ze złym powietrzem zagrożenie obejmuje jedną boczną komorę z łupem. Główny chodnik jest drogą odwrotu. Po około 8 sekundach gracz dostaje ostrzeżenie, po 20 sekundach zaczyna odczuwać lekkie osłabienie i wolniej kopie. Od 40 sekund traci pół serca co około 5 sekund.
 
 Po opuszczeniu komory obrażenia ustają, a efekty wygasają w ciągu 3 sekund. Przepływ powietrza przywraca wykucie korka z andezytu w stropie pod kratą wywietrznika. Mechanika działa w Survival i Adventure. Wytrzymałość płuc, maski i zatrucia w innych podziemiach nie zmieniają się.
 
 Generacja sztolni wymaga konfiguracji C2ME z wyłączoną optymalizacją Aquifer w tym profilu Forge. [Konfiguracja C2ME](config/c2me.toml)
 
-Do sprawdzenia w świecie testowym użyj `/locate structure awr:stara_sztolnia`. [Reguły zagrożenia](kubejs/data/awr/functions/mine_air/)
+**Zalany wariant** ma krótki podwodny skrót do skrzyni i dłuższe, suche obejście na końcu głównego chodnika. Na obu końcach zalanej odnogi są drabiny. Kąpiel może wychłodzić gracza zgodnie z mechaniką Legendary Survival Overhaul. Na jedno wygenerowane miejsce losuje się jeden z dwóch wariantów.
+
+Do odnalezienia sztolni w świecie testowym użyj `/locate structure awr:stara_sztolnia`. W pustym miejscu testowym możesz umieścić konkretny schemat komendą `/place template awr:zalana_sztolnia`. [Reguły zagrożenia](kubejs/data/awr/functions/mine_air/)
 
 ## Katalog modów
 

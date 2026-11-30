@@ -4,6 +4,7 @@ import json
 import struct
 import subprocess
 import tempfile
+from collections import deque
 import tomllib
 from pathlib import Path
 
@@ -61,6 +62,11 @@ with tempfile.TemporaryDirectory() as temp:
     expected = gzip.decompress(TEMPLATE.read_bytes())
     assert expected == gzip.decompress(generated.read_bytes())
 
+    flooded = Path(temp) / "zalana_sztolnia.nbt"
+    subprocess.run(["node", ".github/scripts/generate-old-adit.cjs", str(flooded), "flooded"], check=True)
+    flooded_bytes = gzip.decompress((DATA / "structures/zalana_sztolnia.nbt").read_bytes())
+    assert flooded_bytes == gzip.decompress(flooded.read_bytes())
+
 template = read_nbt(io.BytesIO(expected))
 assert template["DataVersion"] == 3465
 assert template["size"] == [13, 13, 16]
@@ -94,7 +100,9 @@ placement = read_json(DATA / "worldgen/structure_set/stara_sztolnia.json")
 assert structure["start_pool"] == pool["name"] == "awr:stara_sztolnia"
 assert structure["start_height"] == {"absolute": -12}
 assert structure["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
-assert pool["elements"][0]["element"]["location"] == "awr:stara_sztolnia"
+assert [(entry["element"]["location"], entry["weight"]) for entry in pool["elements"]] == [
+    ("awr:stara_sztolnia", 1), ("awr:zalana_sztolnia", 1)
+]
 assert placement["structures"][0]["structure"] == "awr:stara_sztolnia"
 assert placement["placement"]["spacing"] > placement["placement"]["separation"] >= 24
 assert structure["biomes"] == "#awr:has_structure/stara_sztolnia"
@@ -123,3 +131,53 @@ assert "awr_air_time=20..}] minecraft:weakness 3 0" in loop
 assert "awr_air_time=20..}] minecraft:mining_fatigue 3 0" in loop
 assert "awr_air_time=40..}] run damage @s 1" in loop
 assert "awr_air_time=40..}] awr_air_time 35" in loop
+
+flooded = read_nbt(io.BytesIO(flooded_bytes))
+assert flooded["size"] == [17, 13, 18]
+assert flooded["entities"] == []
+wet_blocks = {tuple(entry["pos"]): entry for entry in flooded["blocks"]}
+assert len(wet_blocks) == len(flooded["blocks"])
+
+
+def wet_state(x, y, z):
+    entry = wet_blocks.get((x, y, z))
+    return flooded["palette"][entry["state"]] if entry else {}
+
+
+def wet_block(x, y, z):
+    return wet_state(x, y, z).get("Name")
+
+
+def is_flooded(x, y, z):
+    state = wet_state(x, y, z)
+    return state.get("Name") == "minecraft:water" or state.get("Properties", {}).get("waterlogged") == "true"
+
+
+for x in range(7, 13):
+    for y in range(1, 4):
+        for z in range(8, 11):
+            if wet_block(x, y, z) != "minecraft:stone":
+                assert is_flooded(x, y, z)
+                assert all(is_flooded(a, y, c) or wet_block(a, y, c) == "minecraft:stone"
+                           for a, c in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))
+assert all(is_flooded(x, 2, 9) for x in range(7, 13))
+assert not any(is_flooded(x, y, z) for x, y, z in wet_blocks if y >= 4)
+assert all(wet_block(x, y, 9) == "minecraft:ladder" for x in (7, 12) for y in range(1, 7))
+assert all(wet_block(3, y, 3) == "minecraft:ladder" for y in range(5, 12))
+assert wet_block(3, 12, 3) == "minecraft:air"
+assert wet_blocks[15, 5, 9]["nbt"]["LootTable"] == "minecraft:chests/abandoned_mineshaft"
+
+# A player can walk from the main ladder to the chest without entering water.
+passable = {"minecraft:air", "minecraft:torch", "minecraft:ladder", "minecraft:spruce_wall_sign"}
+pending = deque([(3, 3)])
+visited = {(3, 3)}
+while pending:
+    x, z = pending.popleft()
+    for adjacent in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+        a, c = adjacent
+        if adjacent not in visited and wet_block(a, 4, c) == "minecraft:stone" and all(
+            wet_block(a, y, c) in passable for y in (5, 6)
+        ):
+            visited.add(adjacent)
+            pending.append(adjacent)
+assert (10, 15) in visited and (14, 9) in visited
