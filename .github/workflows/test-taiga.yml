@@ -73,7 +73,12 @@ jobs:
               assert {"id": "cancel_terralith:cancel_setup", "required": False} in json.loads(tag.read_text())["values"]
 
           spawn = read_json("incontrol/spawn.json")
-          filter_rule = next(rule for rule in spawn if rule.get("dimension") == "minecraft:overworld")
+          filter_rule = next(
+              rule for rule in spawn
+              if rule.get("dimension") == "minecraft:overworld"
+              and isinstance(rule.get("mob"), list)
+              and "minecraft:zombie" in rule["mob"]
+          )
           assert filter_rule["result"] == "deny"
           assert {"minecraft:zombie", "minecraft:skeleton", "minecraft:creeper"} <= set(filter_rule["mob"])
           assert {"minecraft:wolf", "alexsmobs:grizzly_bear", "alexsmobs:moose"}.isdisjoint(filter_rule["mob"])
